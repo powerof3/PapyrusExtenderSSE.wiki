@@ -11,9 +11,9 @@ StaffEnchantment | 12
 int Function GetEnchantmentType(Enchantment akEnchantment) global native
 ```
 
-See [Spell](Spell) for implementing `AddMagicEffectToEnchantment` and related functions
-
 ## Setters
+
+See [Spell](Spell) for implementing `AddMagicEffectToEnchantment` and related functions
 
 ```papyrus
 Function AddMagicEffectToEnchantment(Enchantment akEnchantment, MagicEffect akMagicEffect, float afMagnitude, int aiArea, int aiDuration, float afCost = 0.0, String[] asConditionList) global native	
