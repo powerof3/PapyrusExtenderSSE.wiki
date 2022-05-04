@@ -1,6 +1,6 @@
 ## Getters
-
+### GetAllQuestObjectives
+* Get all quest objective indices
 ```papyrus
-;Get all quest objective indices
 int[] Function GetAllQuestObjectives(Quest akQuest) global native
 ```
