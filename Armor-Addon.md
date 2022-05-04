@@ -1,13 +1,13 @@
 ## Getters
-
+###  GetFootstepSet
+* Gets armor addon's footstep set 
 ```papyrus
-;Gets armor addon's footstep set 
 FootstepSet Function GetFootstepSet(ArmorAddon akArma) global native
 ```
 
 ## Setters
-
+### SetFootstepSet
+* Sets armor addon's footstep set 
 ```papyrus
-;Sets armor addon's footstep set 
 Function SetFootstepSet(ArmorAddon akArma, FootstepSet akFootstepSet) global native
 ```
