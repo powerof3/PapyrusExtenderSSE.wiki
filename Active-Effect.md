@@ -1,5 +1,5 @@
 # Functions
-## Getters
+### IsScriptAttachedToActiveEffect
 
 ```papyrus
 ;returns whether the activeEffect has script attached. If scriptName is empty, it will return if the activeEffect has any non-base scripts attached
@@ -8,7 +8,7 @@ bool Function IsScriptAttachedToActiveEffect(ActiveMagicEffect akActiveEffect, S
 
 # Events
 
-Called from `PO3_Events_AME` script
+Called from `PO3_Events_AME` script. Script using these events must extend `ActiveMagicEffect`
 
 ### Actor Fall Long Distance
 ```papyrus
