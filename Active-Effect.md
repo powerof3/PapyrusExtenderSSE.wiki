@@ -1,26 +1,22 @@
 # Functions
 ### IsScriptAttachedToActiveEffect
-
+* Returns whether the activeEffect has script attached. If scriptName is empty, it will return if the activeEffect has any non-base scripts attached
 ```papyrus
-;returns whether the activeEffect has script attached. If scriptName is empty, it will return if the activeEffect has any non-base scripts attached
 bool Function IsScriptAttachedToActiveEffect(ActiveMagicEffect akActiveEffect, String asScriptName) global native
 ```
-
 # Events
 
 Called from `PO3_Events_AME` script. Script using these events must extend `ActiveMagicEffect`
 
 ### Actor Fall Long Distance
+* Fires when the actor falls enough distance to take fall damage
 ```papyrus
-;fires when the actor falls enough distance to take fall damage
-
 Function RegisterForActorFallLongDistance(ActiveMagicEffect akActiveEffect) global native	
 Function UnregisterForActorFallLongDistance(ActiveMagicEffect akActiveEffect) global native
 
 Event OnActorFallLongDistance(Actor akTarget, float afFallDistance, float afFallDamage)
 EndEvent
 ```
-
 ### Actor Kill
 ```papyrus
 Function RegisterForActorKilled(ActiveMagicEffect akActiveEffect) global native	
@@ -30,9 +26,8 @@ Event OnActorKilled(Actor akVictim, Actor akKiller)
 EndEvent
 ```
 ### Actor Reanimate
+* `Start` fires when actor is reanimated and `Stop` when reanimate effect is dispelled
 ```papyrus
-;start fires when actor is reanimated and stop when the reanimate effect is dispelled
-
 Function RegisterForActorReanimateStart(ActiveMagicEffect akActiveEffect) global native	
 Function UnregisterForActorReanimateStart(ActiveMagicEffect akActiveEffect) global native
 
@@ -45,18 +40,15 @@ EndEvent
 Event OnActorReanimateStop(Actor akTarget, Actor akCaster)
 EndEvent
 ```		
-
 ### Actor Resurrect
+* Fires when the target has been resurrected via script or console command
 ```papyrus
-;fires when the target has been resurrected via script or console command
-
 Function RegisterForActorResurrected(ActiveMagicEffect akActiveEffect) global native	
 Function UnregisterForActorResurrected(ActiveMagicEffect akActiveEffect) global native
 
 Event OnActorResurrected(Actor akTarget, bool abResetInventory)
 EndEvent
 ```
-
 ### Books Read
 ```papyrus
 Function RegisterForBookRead(ActiveMagicEffect akActiveEffect) global native	
@@ -65,22 +57,18 @@ Function UnregisterForBookRead(ActiveMagicEffect akActiveEffect) global native
 Event OnBookRead(Book akBook)
 EndEvent
 ```
-
 ### Cell Fully Loaded
+* Can fire multiple times in exteriors, for each cell that is fully loaded.
 ```papyrus
-;Can fire multiple times in exteriors, for each cell that is fully loaded.
-
 Function RegisterForCellFullyLoaded(ActiveMagicEffect akActiveEffect) global native	
 Function UnregisterForCellFullyLoaded(ActiveMagicEffect akActiveEffect) global native
 
 Event OnCellFullyLoaded(Cell akCell)
 EndEvent
 ```
-
 ### Critical Hit
+* Player only event
 ```papyrus
-;Player only event?
-
 Function RegisterForCriticalHit(ActiveMagicEffect akActiveEffect) global native	
 Function UnregisterForCriticalHit(ActiveMagicEffect akActiveEffect) global native
 
@@ -103,9 +91,10 @@ Function UnregisterForDragonSoulGained(ActiveMagicEffect akActiveEffect) global 
 Event OnDragonSoulGained(float afSouls)
 EndEvent
 ```
-
 ### On Hit Ex
-See [Fallout 4's RegisterForHitEvent](https://www.creationkit.com/fallout4/index.php?title=RegisterForHitEvent_-_ScriptObject) for parameter definitions (Aliases are not allowed, only forms)
+* Registers for hit events provided they match the filters (or not)
+* See [Fallout 4's RegisterForHitEvent](https://www.creationkit.com/fallout4/index.php?title=RegisterForHitEvent_-_ScriptObject) for parameter definitions (Aliases are not allowed, only forms)
+* `akAggressorFilter` also accepts race
 ```papyrus
 ;Registers for hit events provided they match the filters (or not)
 ;akAggressorFilter : also accepts race
@@ -120,27 +109,23 @@ Event OnHitEx(ObjectReference akAggressor, Form akSource, Projectile akProjectil
 EndEvent
 ```
 ### Item Crafted
+* Player only event
 ```papyrus
-;Player only event
-
 Function RegisterForItemCrafted(ActiveMagicEffect akActiveEffect) global native	
 Function UnregisterForItemCrafted(ActiveMagicEffect akActiveEffect) global native
 
 Event OnItemCrafted(ObjectReference akBench, Location akLocation, Form akCreatedItem)
 EndEvent
 ```
-
 ### Item Harvested
+* Player only event
 ```papyrus
-;Player only event
-
 Function RegisterForItemHarvested(ActiveMagicEffect akActiveEffect) global native	
 Function UnregisterForItemHarvested(ActiveMagicEffect akActiveEffect) global native
 
 Event OnItemHarvested(Form akProduce)
 EndEvent
 ```
-
 ### Level Increase
 ```papyrus
 Function RegisterForLevelIncrease(ActiveMagicEffect akActiveEffect) global native	
@@ -149,7 +134,6 @@ Function UnregisterForLevelIncrease(ActiveMagicEffect akActiveEffect) global nat
 Event OnLevelIncrease(int aiLevel)
 EndEvent
 ```
-
 ### Location Discovery
 ```papyrus
 Function RegisterForLocationDiscovery(ActiveMagicEffect akActiveEffect) global native	
@@ -158,13 +142,11 @@ Function UnregisterForLocationDiscovery(ActiveMagicEffect akActiveEffect) global
 Event OnLocationDiscovery(String asRegionName, String asWorldspaceName)
 EndEvent
 ```
-
 ### Magic Effect Apply Ex
+* `akEffectFilter` : matching magic effect, keyword, or a formlist containing keywords/magic effects. Filter can be NONE (but then it'll be the same as a regular OnMagicApply event)
+* `abMatch` : if true, the filter must match the hit, if false it must NOT match it (inverted filter)
+* `bApplied` will return if the magic effect was successfully applied or not
 ```papyrus
-;akEffectFilter : matching magic effect, keyword, or a formlist containing keywords/magic effects. Filter can be NONE (but then it'll be the same as a regular OnMagicApply event)
-;abMatch : if true, the filter must match the hit, if false it must NOT match it (inverted filter)
-;bApplied will return if the magic effect was successfully applied or not
-
 Function RegisterForMagicEffectApplyEx(ActiveMagicEffect akActiveEffect, Form akEffectFilter, bool abMatch) global native	
 Function UnregisterForMagicEffectApplyEx(ActiveMagicEffect akActiveEffect, Form akEffectFilter, bool abMatch) global native
 Function UnregisterForAllMagicEffectApplyEx(ActiveMagicEffect akActiveEffect) global native
@@ -172,11 +154,9 @@ Function UnregisterForAllMagicEffectApplyEx(ActiveMagicEffect akActiveEffect) gl
 Event OnMagicEffectApplyEx(ObjectReference akCaster, MagicEffect akEffect, Form akSource, bool abApplied)
 EndEvent
 ```
-
 ### Object Grab/Release	
+* Doesn't work with telekinesis and when the player grabs the same object in a row
 ```papyrus
-;Doesn't work with telekinesis and when the player grabs the same object in a row
-
 Function RegisterForObjectGrab(ActiveMagicEffect akActiveEffect) global native	
 Function UnregisterForObjectGrab(ActiveMagicEffect akActiveEffect) global native
 
@@ -186,11 +166,9 @@ EndEvent
 Event OnObjectRelease(ObjectReference akObjectRef)
 EndEvent
 ```
-
 ### Object Loaded/Unloaded	
+* Not all objects fire this event. It is somewhat inconsistent.
 ```papyrus	
-;Not all objects fire this event. It is somewhat inconsistent.
-
 Function RegisterForObjectLoaded(ActiveMagicEffect akActiveEffect, int formType) global native	
 Function UnregisterForObjectLoaded(ActiveMagicEffect akActiveEffect, int formType) global native
 Function UnregisterForAllObjectsLoaded(ActiveMagicEffect akActiveEffect) global native
@@ -201,10 +179,10 @@ EndEvent
 Event OnObjectUnloaded(ObjectReference akRef, int aiFormType)
 EndEvent
 ```
-
 ### On Weapon Hit
-
-Use SKSE's `LogicalAnd` to check if flag is set
+* Event OnHit except weapons only AND the aggressor recieves this event for each target hit by it
+* Use SKSE's `LogicalAnd` to check if hit flag is set
+* Statics have no hit flags (0)
 
 |Hit Flags | Values |
 |----------|--------|
@@ -231,9 +209,6 @@ kRicochet | 524288
 kExplosion | 1048576
 
 ```papyrus
-;Event OnHit except weapons only AND the aggressor recieves this event for each target hit by it
-;Statics have no hit flags - 0
-
 Function RegisterForWeaponHit(ActiveMagicEffect akActiveEffect) global native	
 Function UnregisterForWeaponHit(ActiveMagicEffect akActiveEffect) global native
 	
@@ -242,9 +217,8 @@ EndEvent
 ```
 
 ### On Magic Hit
+* Event OnHit except for magic AND aggressor recieves this event for each target hit by it
 ```papyrus
-;Event OnHit except for magic AND aggressor recieves this event for each target hit by it
-
 Function RegisterForMagicHit(ActiveMagicEffect akActiveEffect) global native	
 Function UnregisterForMagicHit(ActiveMagicEffect akActiveEffect) global native
 	
@@ -253,9 +227,8 @@ EndEvent
 ```
 
 ### On Projectile Hit
+* Event OnHit except for projectiles AND the aggressor recieves this event for each target hit by it
 ```papyrus
-;Event OnHit except for projectiles AND the aggressor recieves this event for each target hit by it
-
 Function RegisterForProjectileHit(ActiveMagicEffect akActiveEffect) global native	
 Function UnregisterForProjectileHit(ActiveMagicEffect akActiveEffect) global native
 	
@@ -275,7 +248,6 @@ EndEvent
 Event OnQuestStop(Quest akQuest)
 EndEvent
 ```
-
 ### Quest Stage Change
 ```papyrus
 Function RegisterForQuestStage(ActiveMagicEffect akActiveEffect, Quest akQuest) global native	
@@ -285,21 +257,18 @@ Function UnregisterForAllQuestStages(ActiveMagicEffect akActiveEffect) global na
 Event OnQuestStageChange(Quest akQuest, Int aiNewStage)
 EndEvent
 ```
-
 ### Shout Attack
+* Player only event
 ```papyrus
-;Player only event
-
 Function RegisterForShoutAttack(ActiveMagicEffect akActiveEffect) global native	
 Function UnregisterForShoutAttack(ActiveMagicEffect akActiveEffect) global native
 
 Event OnPlayerShoutAttack(Shout akShout)
 EndEvent
 ```
-
 ### Skill Increase
-4.5.6 - Event had its params changed from String to Int as a workaround for only the first registered event recieving any events
-See [Actor Values](https://github.com/Ryan-rsm-McKenzie/CommonLibSSE/blob/master/include/RE/A/ActorValues.h) for list of skills
+* 4.5.6 - Event had its params changed from String to Int as a workaround for only the first registered event recieving any events
+* See [Actor Values](https://github.com/Ryan-rsm-McKenzie/CommonLibSSE/blob/master/include/RE/A/ActorValues.h) for list of skills
 ```papyrus
 Function RegisterForSkillIncrease(ActiveMagicEffect akActiveEffect) global native	
 Function UnregisterForSkillIncrease(ActiveMagicEffect akActiveEffect) global native
@@ -307,19 +276,18 @@ Function UnregisterForSkillIncrease(ActiveMagicEffect akActiveEffect) global nat
 Event OnSkillIncrease(Int aiSkill)
 EndEvent
 ```
-
 ### Soul Trap
+* Event will fire after OnDying/OnDeath
+* Will not fire if using mods that bypass vanilla soul trap method
 ```papyrus
-;Event will fire after OnDying/OnDeath
-
 Function RegisterForSoulTrapped(ActiveMagicEffect akActiveEffect) global native	
 Function UnregisterForSoulTrapped(ActiveMagicEffect akActiveEffect) global native
 	
 Event OnSoulTrapped(Actor akVictim, Actor akKiller)
 EndEvent
 ```
-
 ### Spell Learned
+* Event is disabled in AE due to crashes
 ```papyrus
 Function RegisterForSpellLearned(ActiveMagicEffect akActiveEffect) global native	
 Function UnregisterForSpellLearned(ActiveMagicEffect akActiveEffect) global native
@@ -327,7 +295,6 @@ Function UnregisterForSpellLearned(ActiveMagicEffect akActiveEffect) global nati
 Event OnSpellLearned(Spell akSpell)
 EndEvent
 ```
-
 ### Weather Change
 ```papyrus
 Function RegisterForWeatherChange(ActiveMagicEffect akActiveEffect) global native	
