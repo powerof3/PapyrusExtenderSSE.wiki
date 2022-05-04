@@ -1,36 +1,59 @@
 ## Getters
-
+### CanActorBeDetected
+| State | Description |
+| --- | ---|
+0 | Can't be detected
+1 | Normal
+2 | Will always be detected
+* Returns whether other NPCs can detect this actor. 
 ```papyrus
-;Returns whether other NPCs can detect this actor. 
-;0 -  can't be detected, 1 - normal, 2 -  will always be detected
 Int Function CanActorBeDetected(Actor akActor) global native
-
-;Returns whether this actor can detect other NPCs. 
-;0 - can never detect, 1- normal, 2 - will always detect others
+```
+### CanActorDetect
+| State | Description |
+| --- | ---|
+0 | Can never detect others
+1 | Normal
+2 | Will always detect others
+* Returns whether this actor can detect other NPCs. 
+```papyrus
 Int Function CanActorDetect(Actor akActor) global native
-
-;Returns whether this actor is currently detected by other NPCs
+```
+### IsDetectedByAnyone
+* Returns whether this actor is currently detected by other NPCs
+* Ignores NPCs with `DoNotShowOnStealthMeter` flag
+```papyrus
 Bool Function IsDetectedByAnyone(Actor akActor) global native
 ```
 
 ## Setters
-
+### ForceActorDetection
+* Force this actor to be always detected by other NPCs
 ```papyrus
-;Force this actor to be detected by other NPCs (actor is always visible).
 Function ForceActorDetection(Actor akActor) global native
-
-;Force this actor to always detect their targets
+```
+### ForceActorDetecting
+* Force this actor to always detect their targets
+```papyrus
 Function ForceActorDetecting(Actor akActor) global native
-
-;Prevent this actor from being detected by other NPCs (actor is hidden).
+```
+### PreventActorDetection
+* Prevent this actor from being detected by other NPCs (actor is hidden).
+```papyrus
 Function PreventActorDetection(Actor akActor) global native
-
-;Prevent this actor from detecting other NPCs (actor is blind)
+```
+### PreventActorDetecting
+* Prevent this actor from detecting other NPCs (actor is blind)
+```papyrus
 Function PreventActorDetecting(Actor akActor) global native
-
-;Resets detection state
+```
+### ResetActorDetection
+* Resets detection state
+```papyrus
 Function ResetActorDetection(Actor akActor) global native
-
-;Resets detecting state
+```
+### ResetActorDetecting
+* Resets detecting state
+```papyrus
 Function ResetActorDetecting(Actor akActor) global native
 ```
