@@ -4,6 +4,8 @@
 Enchantment | 6
 StaffEnchantment | 12
 
+See [Spell](Spell) for implementing `AddMagicEffectToEnchantment` and related functions
+
 ## Getters
 
 ```papyrus
