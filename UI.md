@@ -1,6 +1,7 @@
 ## Getter
 
+### GetMenuContainer
+* Gets the objectreference of the currently opened container in container menu
 ```papyrus
-;Gets the objectreference of the currently opened container in container menu
 ObjectReference Function GetMenuContainer() global native
 ```
