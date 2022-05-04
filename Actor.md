@@ -1,3 +1,71 @@
+## Actor State
+<details>
+  <summary>Click to expand!</summary>
+
+| Type | Value
+| -------------  | ---------
+Alive | 0
+Dying | 1
+Dead | 2
+Unconscious | 3
+Reanimate | 4
+Recycle | 5
+Restrained | 6
+EssentialDown | 7
+Bleedout | 8
+</details>
+
+## LimbEnum
+<details>
+  <summary>Click to expand!</summary>
+
+| Limb | Value
+| -------------  | ---------
+None | -1
+Torso | 0
+Head | 1
+</details>
+
+## Color Blend Modes
+<details>
+  <summary>Click to expand!</summary>
+
+| Mode | Value
+| -------------  | ---------
+Darken | 0
+Multiply | 1
+ColorBurn | 2
+LinearBurn | 3
+DarkerColor | 4
+Lighten | 5
+Screen | 6
+ColorDodge | 7
+LinearDodge | 8
+LighterColor | 9	
+Overlay | 10
+SoftLight | 11
+HardLight | 12
+VividLight | 13
+LinearLight | 14
+PinLight | 15
+HardMix | 16	
+Difference | 17
+Exclusion | 18
+Subtract | 19
+Divide | 20
+</details>
+
+## Armor Types
+<details>
+  <summary>Click to expand!</summary>
+
+| Types | Value
+| -------------  | ---------
+Light | 0
+Heavy | 1
+Clothing | 2
+</details>
+
 ## Getters
 
 ```papyrus
@@ -7,18 +75,6 @@ MagicEffect[] Function GetActiveEffects(Actor akActor, bool abShowInactive = fal
 float Function GetActorAlpha(Actor akActor) global native
 
 float Function GetActorRefraction(Actor akActor) global native
-
-;/	ACTOR STATE
-	Alive = 0
-	Dying = 1
-	Dead = 2
-	Unconscious = 3
-	Reanimate = 4
-	Recycle = 5
-	Restrained = 6
-	EssentialDown = 7
-	Bleedout = 8
-/;
 
 ;Gets actor state 
 int Function GetActorState(Actor akActor) global native
@@ -110,12 +166,6 @@ bool Function IsActorInWater(Actor akActor) global native
 ;Returns whether the actor is underwater
 bool Function IsActorUnderwater(Actor akActor) global native
 
-;/	LIMB
-	None = -1
-	Torso = 0
-	Head = 1
-/;
-
 ;Returns whether limb is gone (i.e, the head, but adding the whole enum in case someone expands the dismemberment system in the future)
 bool Function IsLimbGone(Actor akActor, int aiLimb) global native
 
@@ -138,31 +188,6 @@ bool Function AddBasePerk(Actor akActor, Perk akPerk) global native
 ;Adds spells to actorbase, works on player/leveled actors/unique NPCs. Function serializes data to skse cosave, so spells are applied correctly on loading/reloading saves.
 bool Function AddBaseSpell(Actor akActor, Spell akSpell) global native
 
-;/
-	BLEND MODES
-	Darken = 0
-	Multiply = 1
-	ColorBurn = 2
-	LinearBurn = 3
-	DarkerColor = 4
-	Lighten = 5
-	Screen = 6
-	ColorDodge = 7
-	LinearDodge = 8
-	LighterColor = 9	
-	Overlay = 10
-	SoftLight = 11
-	HardLight = 12
-	VividLight = 13
-	LinearLight = 14
-	PinLight = 15
-	HardMix = 16	
-	Difference = 17
-	Exclusion = 18
-	Subtract = 19
-	Divide = 20
-/;
-
 ;Blends existing skin color with specified color, using photoshop blend formulas, with alpha (opacity).
 ;If true, autoLuminance calculates skin tone relative luminance. The opacity value is then used as a multiplier on top of that, final value is clamped to 0-1
 ;If false, only opacity will be used. Recommend to use autoluminance because colors will not blend well for all skin tones using flat values. 
@@ -172,7 +197,7 @@ Function BlendColorWithSkinTone(Actor akActor, ColorForm akColor, int aiBlendMod
 Function DecapitateActor(Actor akActor) global native
 
 ;0 - EnableAI + toggling record hits flags so they don't go flying 300 feet when unfrozen.
-;1 - Paralyzes actor, even when dead.
+;1 - Paralyzes actor and makes them ragdoll, even when dead.
 Function FreezeActor(Actor akActor, int type, bool abFreeze) global native
 	
 ;Quick and dirty hack to instantly kill the actor and set as dead.
@@ -244,12 +269,6 @@ Function SetSoulTrapped(Actor akActor, bool abTrapped) global native
 
 ;Toggles any hair wigs (geometry with hair shader) found on slots Hair/LongHair
 Function ToggleHairWigs(Actor akActor, bool abDisable) global native
-
-;/	ARMOR TYPE
-	Light = 0
-	Heavy = 1
-	Clothing = 2
-/;
 
 ;Unequips all armor of type, optionally skipping biped slots.
 Function UnequipAllOfType(Actor akActor, int afArmorType, int[] aiSlotsToSkip) global native
