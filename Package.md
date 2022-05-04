@@ -1,3 +1,5 @@
+## Package Types
+
 | Package | Type
 | - | - |
 | Find | 0
