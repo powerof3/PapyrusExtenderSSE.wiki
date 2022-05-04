@@ -1,10 +1,11 @@
-## Package Types
-
+## Getters
+### GetPackageType
 <details>
-  <summary>Click to expand!</summary>
+  <summary>Package Types</summary>
 
 | Package | Type
 | - | - |
+| None | -1
 | Find | 0
 | Follow | 1
 | Escort | 2
@@ -46,22 +47,24 @@
 | CannibalFeed | 38
 </details>
 
-## Getters
-
+* Gets package type. Returns -1 if package is None
 ```papyrus
-;Gets package type. Returns -1 if package is none
 int Function GetPackageType(Package akPackage) global native
-
-;Gets all idles on this package
+```
+### GetPackageIdles
+* Gets all idles on this package
+```papyrus
 Idle[] Function GetPackageIdles(Package akPackage) global native
 ```
 
 ## Setters
-
+### AddPackageIdle
+* Adds idle to the end of the package idle stack, creating it if needed.
 ```papyrus
-;Adds idle to the end of the package idle stack, creating it if needed.
 Function AddPackageIdle(Package akPackage, Idle akIdle) global native
-
-;Removes idle from package
+```
+### RemovePackageIdle
+* Removes idle from package
+```papyrus
 Function RemovePackageIdle(Package akPackage, Idle akIdle) global native
 ```
