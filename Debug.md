@@ -1,9 +1,11 @@
 ## Setters
-
+### GivePlayerSpellBook
+* Adds all usable spells to the player, and adds mod prefix to each spell name.
 ```papyrus
-;Adds all functional spells (ie. spells that can be learned from spell books, and not all 2000+ spells like psb)
 Function GivePlayerSpellBook() global native
-	
-;Dumps current actor animation variables to po3_papyrusextender64.log
+```
+### DumpAnimationVariables	
+* Dumps current actor animation variables to po3_papyrusextender64.log
+```papyrus
 Function DumpAnimationVariables(Actor akActor, String asAnimationVarPrefix) global native
 ```
