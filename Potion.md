@@ -1,6 +1,6 @@
-See [Spell](Spell) for implementing `AddMagicEffectToPotion` and related functions
-
 ## Setters
+
+See [Spell](Spell) for implementing `AddMagicEffectToPotion` and related functions
 
 ```papyrus
 Function AddMagicEffectToPotion(Potion akPotion, MagicEffect akMagicEffect, float afMagnitude, int aiArea, int aiDuration, float afCost = 0.0, String[] asConditionList) global native	
