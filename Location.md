@@ -1,13 +1,11 @@
 ## Getters
-
+### GetParentLocation
 ```papyrus
-;Get parent location.
 Location Function GetParentLocation(Location akLoc) global native
 ```
 
 ## Setters
-
+### SetParentLocation
 ```papyrus
-;Set parent location.
 Function SetParentLocation(Location akLoc, Location akNewLoc) global native
 ```
