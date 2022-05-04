@@ -4,14 +4,14 @@
 Enchantment | 6
 StaffEnchantment | 12
 
-See [Spell](Spell) for implementing `AddMagicEffectToEnchantment` and related functions
-
 ## Getters
 
 ```papyrus
 ;Returns enchantment type. -1 if  is None
 int Function GetEnchantmentType(Enchantment akEnchantment) global native
 ```
+
+See [Spell](Spell) for implementing `AddMagicEffectToEnchantment` and related functions
 
 ## Setters
 
