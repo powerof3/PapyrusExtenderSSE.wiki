@@ -1,5 +1,8 @@
 ## Package Types
 
+<details>
+  <summary>Click to expand!</summary>
+
 | Package | Type
 | - | - |
 | Find | 0
@@ -41,6 +44,7 @@
 | MovementBlocked | 36
 | VampireFeed | 37
 | CannibalFeed | 38
+</details>
 
 ## Getters
 
