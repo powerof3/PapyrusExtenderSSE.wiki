@@ -1,3 +1,5 @@
+See [Actor Types](Actor-Types)
+
 ## Getters
 
 ```papyrus
