@@ -1,20 +1,19 @@
 # Functions
-
 ## Getters
-
+### IsScriptAttachedToAlias
+* Returns whether the form has script attached. If scriptName is empty, it will return if the alias has any non-base scripts attached
 ```papyrus
-;returns whether the form has script attached. If scriptName is empty, it will return if the alias has any non-base scripts attached
 bool Function IsScriptAttachedToAlias(Alias akAlias, String asScriptName) global native
 ```
 
 # Events
 
-Called from `PO3_Events_Alias` script
+* Called from `PO3_Events_Alias` script. 
+* Scripts using these events must extend `Alias` or `ReferenceAlias`
 
 ### Actor Fall Long Distance
+* Fires when the actor falls enough distance to take fall damage
 ```papyrus
-;fires when the actor falls enough distance to take fall damage
-
 Function RegisterForActorFallLongDistance(ReferenceAlias akRefAlias) global native	
 Function UnregisterForActorFallLongDistance(ReferenceAlias akRefAlias) global native
 
@@ -31,9 +30,8 @@ Event OnActorKilled(Actor akVictim, Actor akKiller)
 EndEvent
 ```
 ### Actor Reanimate
+* `Start` fires when actor is reanimated and `Stop` when the reanimate effect is dispelled
 ```papyrus
-;start fires when actor is reanimated and stop when the reanimate effect is dispelled
-
 Function RegisterForActorReanimateStart(ReferenceAlias akRefAlias) global native	
 Function UnregisterForActorReanimateStart(ReferenceAlias akRefAlias) global native
 
@@ -48,9 +46,8 @@ EndEvent
 ```		
 
 ### Actor Resurrect
+* Fires when the target has been resurrected via script or console command
 ```papyrus
-;fires when the target has been resurrected via script or console command
-
 Function RegisterForActorResurrected(ReferenceAlias akRefAlias) global native	
 Function UnregisterForActorResurrected(ReferenceAlias akRefAlias) global native
 
@@ -68,9 +65,8 @@ EndEvent
 ```
 
 ### Cell Fully Loaded
+* Can fire multiple times in exteriors, for each cell that is fully loaded.
 ```papyrus
-;Can fire multiple times in exteriors, for each cell that is fully loaded.
-
 Function RegisterForCellFullyLoaded(Alias akAlias) global native	
 Function UnregisterForCellFullyLoaded(Alias akAlias) global native
 
@@ -80,8 +76,6 @@ EndEvent
 
 ### Critical Hit
 ```papyrus
-;Player only event?
-
 Function RegisterForCriticalHit(Alias akAlias) global native	
 Function UnregisterForCriticalHit(Alias akAlias) global native
 
@@ -106,11 +100,10 @@ EndEvent
 ```
 
 ### OnHitEx
-See [Fallout 4's RegisterForHitEvent](https://www.creationkit.com/fallout4/index.php?title=RegisterForHitEvent_-_ScriptObject) for parameter definitions (Aliases are not allowed, only forms)
+* Registers for hit events provided they match the filters (or not)
+* See [Fallout 4's RegisterForHitEvent](https://www.creationkit.com/fallout4/index.php?title=RegisterForHitEvent_-_ScriptObject) for parameter definitions (Aliases are not allowed, only forms)
+* `akAggressorFilter` : also accepts race
 ```papyrus
-;Registers for hit events provided they match the filters (or not)
-;akAggressorFilter : also accepts race
-
 Function RegisterForHitEventEx(ReferenceAlias akRefAlias, Form akAggressorFilter = None, Form akSourceFilter = None, Form akProjectileFilter = None, int aiPowerFilter = -1, int aiSneakFilter = -1, int aiBashFilter = -1, int aiBlockFilter = -1, bool abMatch = true) global native	
 
 Function UnregisterForHitEventEx(ReferenceAlias akRefAlias, Form akAggressorFilter = None, Form akSourceFilter = None, Form akProjectileFilter = None, int aiPowerFilter = -1, int aiSneakFilter = -1, int aiBashFilter = -1, int aiBlockFilter = -1, bool abMatch = true) global native
@@ -122,8 +115,6 @@ EndEvent
 ```
 ### Item Crafted
 ```papyrus
-;Player only event
-
 Function RegisterForItemCrafted(Alias akAlias) global native	
 Function UnregisterForItemCrafted(Alias akAlias) global native
 
@@ -133,8 +124,6 @@ EndEvent
 
 ### Item Harvested
 ```papyrus
-;Player only event
-
 Function RegisterForItemHarvested(Alias akAlias) global native	
 Function UnregisterForItemHarvested(Alias akAlias) global native
 
@@ -161,11 +150,10 @@ EndEvent
 ```
 
 ### MagicEffectApplyEx
+* `akEffectFilter` : matching magic effect, keyword, or a formlist containing keywords/magic effects. Filter can be NONE (but then it'll be the same as a regular OnMagicApply event)
+* `abMatch` : if true, the filter must match the hit, if false it must NOT match it (inverted filter)
+* `bApplied` will return if the magic effect was successfully applied or not
 ```papyrus
-;akEffectFilter : matching magic effect, keyword, or a formlist containing keywords/magic effects. Filter can be NONE (but then it'll be the same as a regular OnMagicApply event)
-;abMatch : if true, the filter must match the hit, if false it must NOT match it (inverted filter)
-;bApplied will return if the magic effect was successfully applied or not
-
 Function RegisterForMagicEffectApplyEx(ReferenceAlias akRefAlias, Form akEffectFilter, bool abMatch) global native	
 Function UnregisterForMagicEffectApplyEx(ReferenceAlias akRefAlias, Form akEffectFilter, bool abMatch) global native
 Function UnregisterForAllMagicEffectApplyEx(ReferenceAlias akRefAlias) global native
@@ -175,9 +163,8 @@ EndEvent
 ```
 
 ### Object Grab/Release	
+* Doesn't work with telekinesis and when the player grabs the same object in a row
 ```papyrus
-;Doesn't work with telekinesis and when the player grabs the same object in a row
-
 Function RegisterForObjectGrab(Alias akAlias) global native	
 Function UnregisterForObjectGrab(Alias akAlias) global native
 
@@ -189,9 +176,8 @@ EndEvent
 ```
 
 ### Object Loaded/Unloaded	
+* Not all objects fire this event. It is somewhat inconsistent.
 ```papyrus	
-;Not all objects fire this event. It is somewhat inconsistent.
-
 Function RegisterForObjectLoaded(Alias akAlias, int formType) global native	
 Function UnregisterForObjectLoaded(Alias akAlias, int formType) global native
 Function UnregisterForAllObjectsLoaded(Alias akAlias) global native
@@ -205,7 +191,9 @@ EndEvent
 
 ### OnWeaponHit
 
-Use SKSE's `LogicalAnd` to check if flag is set
+* Event OnHit except weapons only AND the aggressor recieves this event for each target hit by it
+* Use SKSE's `LogicalAnd` to check if flag is set
+* Statics have no hit flags - 0
 
 |Hit Flags | Values |
 |----------|--------|
@@ -230,11 +218,7 @@ kPowerAttack | 131072
 kMeleeAttack | 262144
 kRicochet | 524288
 kExplosion | 1048576
-
 ```papyrus
-;Event OnHit except weapons only AND the aggressor recieves this event for each target hit by it
-;Statics have no hit flags - 0
-
 Function RegisterForWeaponHit(ReferenceAlias akRefAlias) global native	
 Function UnregisterForWeaponHit(ReferenceAlias akRefAlias) global native
 	
@@ -243,9 +227,8 @@ EndEvent
 ```
 
 ### On Magic Hit
+* Event OnHit except for magic AND aggressor recieves this event for each target hit by it
 ```papyrus
-;Event OnHit except for magic AND aggressor recieves this event for each target hit by it
-
 Function RegisterForMagicHit(ReferenceAlias akRefAlias) global native	
 Function UnregisterForMagicHit(ReferenceAlias akRefAlias) global native
 	
@@ -254,9 +237,8 @@ EndEvent
 ```
 
 ### On Projectile Hit
+* Event OnHit except for projectiles AND the aggressor recieves this event for each target hit by it
 ```papyrus
-;Event OnHit except for projectiles AND the aggressor recieves this event for each target hit by it
-
 Function RegisterForProjectileHit(ReferenceAlias akRefAlias) global native	
 Function UnregisterForProjectileHit(ReferenceAlias akRefAlias) global native
 	
@@ -288,9 +270,8 @@ EndEvent
 ```
 
 ### Shout Attack
+* Player only event
 ```papyrus
-;Player only event
-
 Function RegisterForShoutAttack(Alias akAlias) global native	
 Function UnregisterForShoutAttack(Alias akAlias) global native
 
@@ -299,8 +280,8 @@ EndEvent
 ```
 
 ### Skill Increase
-4.5.6 - Event had its params changed from String to Int as a workaround for only the first registered event recieving any events
-See [Actor Values](https://github.com/Ryan-rsm-McKenzie/CommonLibSSE/blob/master/include/RE/A/ActorValues.h) for list of skills
+* 4.5.6 - Event had its params changed from String to Int as a workaround for only the first registered event recieving any events
+* See [Actor Values](https://github.com/Ryan-rsm-McKenzie/CommonLibSSE/blob/master/include/RE/A/ActorValues.h) for list of skills
 ```papyrus
 Function RegisterForSkillIncrease(Alias akAlias) global native	
 Function UnregisterForSkillIncrease(Alias akAlias) global native
@@ -310,9 +291,8 @@ EndEvent
 ```
 
 ### Soul Trap
+* Event will fire after OnDying/OnDeath
 ```papyrus
-;Event will fire after OnDying/OnDeath
-
 Function RegisterForSoulTrapped(Alias akAlias) global native	
 Function UnregisterForSoulTrapped(Alias akAlias) global native
 	
