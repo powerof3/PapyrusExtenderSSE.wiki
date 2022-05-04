@@ -1,6 +1,6 @@
-See [Spell](Spell) for implementing `AddMagicEffectToScroll` and related functions
-
 ## Setters
+
+See [Spell](Spell) for implementing `AddMagicEffectToScroll` and related functions
 
 ```papyrus
 Function AddMagicEffectToScroll(Scroll akScroll, MagicEffect akMagicEffect, float afMagnitude, int aiArea, int aiDuration, float afCost = 0.0, String[] asConditionList) global native	
