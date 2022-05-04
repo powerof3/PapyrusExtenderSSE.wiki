@@ -1,3 +1,180 @@
+## Material Types (string)
+<details>
+  <summary>Click to expand!</summary>
+
+| Material
+| -------------  
+StoneBroken
+BlockBlade1Hand
+Meat
+CarriageWheel
+MetalLight
+WoodLight
+Snow
+Gravel
+ChainMetal
+Bottle
+Wood
+Ash
+Skin
+BlockBlunt
+DLC1DeerSkin
+Insect
+Barrel
+CeramicMedium
+Basket
+Ice
+GlassStairs
+StoneStairs
+Water
+DraugrSkeleton
+Blade1Hand
+Book
+Carpet
+MetalSolid
+Axe1Hand
+BlockBlade2Hand
+OrganicLarge
+Amulet
+WoodStairs
+Mud
+BoulderSmall
+SnowStairs
+StoneHeavy
+DragonSkeleton
+Trap
+BowsStaves
+Alduin
+BlockBowsStaves
+WoodAsStairs
+SteelGreatSword
+Grass
+BoulderLarge
+StoneAsStairs
+Blade2Hand
+BottleSmall
+BoneActor
+Sand
+MetalHeavy
+DLC1SabreCatPelt
+IceForm
+Dragon
+Blade1HandSmall
+SkinSmall
+PotsPans
+SkinSkeleton
+Blunt1Hand
+StoneStairsBroken
+SkinLarge
+Organic
+Bone
+WoodHeavy
+Chain
+Dirt
+Ghost
+SkinMetalLarge
+BlockAxe
+ArmorLight
+ShieldLight
+Coin
+BlockBlunt2Hand
+ShieldHeavy
+ArmorHeavy
+Arrow
+Glass
+Stone
+WaterPuddle
+Cloth
+SkinMetalSmall
+Ward
+Web
+TrailerSteelSword
+Blunt2Hand
+DLC1SwingingBridge
+BoulderMedium
+</details>
+
+## Collision layers
+<details>
+  <summary>Click to expand!</summary>
+
+| Collision Layer | Value
+| ------------- | -------------
+kUnidentified | 0
+kStatic | 1
+kAnimStatic | 2
+kTransparent | 3
+kClutter | 4
+kWeapon | 5
+kProjectile | 6
+kSpell | 7
+kBiped | 8
+kTrees | 9
+kProps | 10
+kWater | 11
+kTrigger | 12
+kTerrain | 13
+kTrap | 14
+kNonCollidable | 15
+kCloudTrap | 16
+kGround | 17
+kPortal | 18
+kDebrisSmall | 19
+kDebrisLarge | 20
+kAcousticSpace | 21
+kActorZone | 22
+kProjectileZone | 23
+kGasTrap | 24
+kShellCasting | 25
+kTransparentWall | 26
+kInvisibleWall | 27
+kTransparentSmallAnim | 28
+kClutterLarge | 29
+kCharController | 30
+kStairHelper | 31
+kDeadBip | 32
+kBipedNoCC | 33
+kAvoidBox | 34
+kCollisionBox | 35
+kCameraSphere | 36
+kDoorDetection | 37
+kConeProjectile | 38
+kCamera | 39
+kItemPicker | 40
+kLOS | 41
+kPathingPick | 42
+kUnused0 | 43
+kUnused1 | 44
+kSpellExplosion | 45
+kDroppingPick | 46
+</details>
+
+## Shader Types
+<details>
+  <summary>Click to expand!</summary>
+
+| Shader | Value
+| ------------- | -------------
+kDefault | 0
+kEnvironmentMap | 1
+kGlowMap | 2
+kParallax | 3
+kFaceGen | 4
+kFaceGenRGBTint | 5
+kHairTint | 6
+kParallaxOcc | 7
+kMultiTexLand | 8
+kLODLand | 9
+kMultilayerParallax | 11
+kTreeAnim | 12
+kMultiIndexTriShapeSnow | 14
+kLODObjectsHD | 15
+kEye | 16
+kCloud | 17
+kLODLandNoise | 18
+kMultiTexLandLODBlend | 19
+</details>
+
 ## Getters
 
 ```papyrus	
@@ -55,97 +232,6 @@ ObjectReference[] Function GetLinkedChildren(ObjectReference akRef, Keyword akKe
 ;Gets the source of the magic effect (spell/enchantment/scroll etc) and the caster. Magic effect must be present on the reference.
 Form[] Function GetMagicEffectSource(ObjectReference akRef, MagicEffect akEffect) global native
 	
-;/	MATERIAL TYPES - String
-	StoneBroken
-	BlockBlade1Hand
-	Meat
-	CarriageWheel
-	MetalLight
-	WoodLight
-	Snow
-	Gravel
-	ChainMetal
-	Bottle
-	Wood
-	Ash
-	Skin
-	BlockBlunt
-	DLC1DeerSkin
-	Insect
-	Barrel
-	CeramicMedium
-	Basket
-	Ice
-	GlassStairs
-	StoneStairs
-	Water
-	DraugrSkeleton
-	Blade1Hand
-	Book
-	Carpet
-	MetalSolid
-	Axe1Hand
-	BlockBlade2Hand
-	OrganicLarge
-	Amulet
-	WoodStairs
-	Mud
-	BoulderSmall
-	SnowStairs
-	StoneHeavy
-	DragonSkeleton
-	Trap
-	BowsStaves
-	Alduin
-	BlockBowsStaves
-	WoodAsStairs
-	SteelGreatSword
-	Grass
-	BoulderLarge
-	StoneAsStairs
-	Blade2Hand
-	BottleSmall
-	BoneActor
-	Sand
-	MetalHeavy
-	DLC1SabreCatPelt
-	IceForm
-	Dragon
-	Blade1HandSmall
-	SkinSmall
-	PotsPans
-	SkinSkeleton
-	Blunt1Hand
-	StoneStairsBroken
-	SkinLarge
-	Organic
-	Bone
-	WoodHeavy
-	Chain
-	Dirt
-	Ghost
-	SkinMetalLarge
-	BlockAxe
-	ArmorLight
-	ShieldLight
-	Coin
-	BlockBlunt2Hand
-	ShieldHeavy
-	ArmorHeavy
-	Arrow
-	Glass
-	Stone
-	WaterPuddle
-	Cloth
-	SkinMetalSmall
-	Ward
-	Web
-	TrailerSteelSword
-	Blunt2Hand
-	DLC1SwingingBridge
-	BoulderMedium
-/;
-
 ;Gets the specified collision shape's havok material types as string array. Returns the first material type if nodeName is empty
 String[] Function GetMaterialType(ObjectReference akRef, String asNodeName = "") global native
 
@@ -214,56 +300,6 @@ Function ScaleObject3D(ObjectReference akRef, String asNodeName, float afScale) 
 ;Sets the base object of this reference and reloads 3D
 Function SetBaseObject(ObjectReference akRef, Form akBaseObject) global native
 
-;/ COLLISION LAYERS
-	kUnidentified = 0,
-	kStatic = 1,
-	kAnimStatic = 2,
-	kTransparent = 3,
-	kClutter = 4,
-	kWeapon = 5,
-	kProjectile = 6,
-	kSpell = 7,
-	kBiped = 8,
-	kTrees = 9,
-	kProps = 10,
-	kWater = 11,
-	kTrigger = 12,
-	kTerrain = 13,
-	kTrap = 14,
-	kNonCollidable = 15,
-	kCloudTrap = 16,
-	kGround = 17,
-	kPortal = 18,
-	kDebrisSmall = 19,
-	kDebrisLarge = 20,
-	kAcousticSpace = 21,
-	kActorZone = 22,
-	kProjectileZone = 23,
-	kGasTrap = 24,
-	kShellCasting = 25,
-	kTransparentWall = 26,
-	kInvisibleWall = 27,
-	kTransparentSmallAnim = 28,
-	kClutterLarge = 29,
-	kCharController = 30,
-	kStairHelper = 31,
-	kDeadBip = 32,
-	kBipedNoCC = 33,
-	kAvoidBox = 34,
-	kCollisionBox = 35,
-	kCameraSphere = 36,
-	kDoorDetection = 37,
-	kConeProjectile = 38,
-	kCamera = 39,
-	kItemPicker = 40,
-	kLOS = 41,
-	kPathingPick = 42,
-	kUnused0 = 43,
-	kUnused1 = 44,
-	kSpellExplosion = 45,
-	kDroppingPick = 46
-/;
-
 ;Sets object 3D root or specified node's collision layer 
 Function SetCollisionLayer(ObjectReference akRef, String asNodeName, int aiCollisionLayer) global native
 
@@ -282,27 +318,6 @@ Function SetMaterialType(ObjectReference akRef, String asNewMaterial, String asO
 
 ;Copies skin tint color from actorbase to bodyparts nif
 Function SetupBodyPartGeometry(ObjectReference akRef, actor akActor) global native
-
-;/ SHADER TYPES
-	kDefault = 0
-	kEnvironmentMap = 1
-	kGlowMap = 2
-	kParallax = 3
-	kFaceGen = 4
-	kFaceGenRGBTint = 5
-	kHairTint = 6
-	kParallaxOcc = 7
-	kMultiTexLand = 8
-	kLODLand = 9
-	kMultilayerParallax = 11
-	kTreeAnim = 12
-	kMultiIndexTriShapeSnow = 14
-	kLODObjectsHD = 15
-	kEye = 16
-	kCloud = 17
-	kLODLandNoise = 18
-	kMultiTexLandLODBlend = 19
-/;
 
 ;sets the ref's shader material type ie. default to cubemap
 ;template needs to be loaded
