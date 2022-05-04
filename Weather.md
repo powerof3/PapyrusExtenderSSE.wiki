@@ -1,6 +1,6 @@
 ## Weather Types
 
-| Projectile | Type
+| Type | Value
 | - | - |
 Pleasant | 0
 Cloudy | 1
