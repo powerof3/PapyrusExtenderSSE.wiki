@@ -1,64 +1,88 @@
 # Functions
 
-[List of Record Flags](https://en.uesp.net/wiki/Skyrim_Mod:Mod_File_Format#Records)
-
 ## Getters
-
+### EvaluateConditionList
+* Evaluates condition lists for spells/potions/enchantments/mgefs and returns if they can be fullfilled
 ```papyrus
-;evaluates condition lists for spells/potions/enchantments/mgefs and returns if they can be fullfilled
 bool Function EvaluateConditionList(Form akForm, ObjectReference akActionRef, ObjectReference akTargetRef) global native
-
-;Clear record flag
+```
+### ClearRecordFlag
+* [List of Record Flags](https://en.uesp.net/wiki/Skyrim_Mod:Mod_File_Format#Records)
+```papyrus
 Function ClearRecordFlag(Form akForm, int aiFlag) global native
-
-;Builds a list of conditions present on the form. Index is for spells/other forms that have lists with conditions
-;Some conditions may be skipped (conditions that require non player references, overly complex conditions involving packages/aliases)
+```
+### GetConditionList
+* Builds a list of conditions present on the form. Index is for spells/other forms that have lists with conditions
+* Some conditions may be skipped (conditions that require non player references, overly complex conditions involving packages/aliases)
+```papyrus
 String[] Function GetConditionList(Form akForm, int aiIndex = 0) global native
-
-;Gets form description text, if any
+```
+### GetDescription
+* Gets form description text, if any
+```papyrus
 String Function GetDescription(Form akForm) global native
-
-;Get form editorID
+```
+### GetFormEditorID
+* Get form editorID
+* Requires [powerofthree's Tweaks](https://www.nexusmods.com/skyrimspecialedition/mods/51073)
+```papyrus
 String Function GetFormEditorID(Form akForm) global native
-
-;Returns whether the form is part of the mod
+```
+### IsFormInMod
+* Returns whether the form is part of mod
+```papyrus
 bool Function IsFormInMod(Form akForm, String asModName) global native
-
-;Returns whether the form is temporary (ie. has a formID beginning with FF)
-bool Function IsGeneratedForm(Form akForm) global native	
-
-;Is record flag set?
+```
+### IsGeneratedForm
+* Returns whether the form is temporary (ie. has a formID beginning with FF)
+```papyrus
+bool Function IsGeneratedForm(Form akForm) global native
+```	
+### IsRecordFlagSet
+```papyrus
 bool Function IsRecordFlagSet(Form akForm, int aiFlag) global native
-
-;returns whether the form has script attached. If scriptName is empty, it will return if the form has any non-base scripts attached
+```
+### IsScriptAttachedToForm
+* returns whether the form has script attached. If scriptName is empty, it will return if the form has any non-base scripts attached
+```papyrus
 bool Function IsScriptAttachedToForm(Form akForm, String asScriptName) global native
 ```
 
 ## Setters
-
+### AddKeywordToForm
+* Adds keyword to form. Fails if the form doesn't accept keywords.
 ```papyrus
-;Adds keyword to form. Fails if the form doesn't accept keywords.
 Function AddKeywordToForm(Form akForm, Keyword akKeyword) global native
-
-;Favorites item (must be in inventory) or spell/shout
+```
+### MarkItemAsFavorite
+* Favorites item (must be in inventory) or spell/shout
+```papyrus
 Function MarkItemAsFavorite(Form akForm) global native
-
-;Replaces given keyword with new one on form. Only lasts for a single gaming session. [ported from DienesTools].
+```
+### ReplaceKeywordOnForm
+* Replaces given keyword with new one on form. Only lasts for a single gaming session. [ported from DienesTools].
+```papyrus
 Function ReplaceKeywordOnForm(Form akForm, Keyword akKeywordAdd, Keyword akKeywordRemove) global native
-
-;Removes keyword, if present, from form.
+```
+### RemoveKeywordOnForm
+* Removes keyword from form.
+```papyrus
 bool Function RemoveKeywordOnForm(Form akForm, Keyword akKeyword) global native
-
-;Set record flag
+```
+### SetRecordFlag
+* Set record flag
+```papyrus
 Function SetRecordFlag(Form akForm, int aiFlag) global native
-
-;Unfavorites item (must be in inventory) or spell/shout
+```
+### UnmarkItemAsFavorite
+* Unfavorites item (must be in inventory) or spell/shout
+```papyrus
 Function UnmarkItemAsFavorite(Form akForm) global native
 ```
 
 # Events
 
-Called from `PO3_Events_Form` script
+Called from `PO3_Events_Form` script. Script using these events must extend `Form`
 
 ### Actor Kill
 ```papyrus
@@ -79,9 +103,8 @@ EndEvent
 ```
 
 ### Cell Fully Loaded
+* Can fire multiple times in exteriors, for each cell that is fully loaded.
 ```papyrus
-;Can fire multiple times in exteriors, for each cell that is fully loaded.
-
 Function RegisterForCellFullyLoaded(Form akForm) global native	
 Function UnregisterForCellFullyLoaded(Form akForm) global native
 
@@ -91,8 +114,6 @@ EndEvent
 
 ### Critical Hit
 ```papyrus
-;Player only event?
-
 Function RegisterForCriticalHit(Form akForm) global native	
 Function UnregisterForCriticalHit(Form akForm) global native
 
@@ -118,8 +139,6 @@ EndEvent
 
 ### Item Crafted
 ```papyrus
-;Player only event
-
 Function RegisterForItemCrafted(Form akForm) global native	
 Function UnregisterForItemCrafted(Form akForm) global native
 
@@ -129,8 +148,6 @@ EndEvent
 
 ### Item Harvested
 ```papyrus
-;Player only event
-
 Function RegisterForItemHarvested(Form akForm) global native	
 Function UnregisterForItemHarvested(Form akForm) global native
 
@@ -157,9 +174,8 @@ EndEvent
 ```
 
 ### Object Grab/Release	
+* Doesn't work with telekinesis and when the player grabs the same object in a row
 ```papyrus
-;Doesn't work with telekinesis and when the player grabs the same object in a row
-
 Function RegisterForObjectGrab(Form akForm) global native	
 Function UnregisterForObjectGrab(Form akForm) global native
 
@@ -171,9 +187,8 @@ EndEvent
 ```
 
 ### Object Loaded/Unloaded	
+* Not all objects fire this event. It is somewhat inconsistent.
 ```papyrus	
-;Not all objects fire this event. It is somewhat inconsistent.
-
 Function RegisterForObjectLoaded(Form akForm, int formType) global native	
 Function UnregisterForObjectLoaded(Form akForm, int formType) global native
 Function UnregisterForAllObjectsLoaded(Form akForm) global native
@@ -209,9 +224,8 @@ EndEvent
 ```
 
 ### Shout Attack
+* Player only event
 ```papyrus
-;Player only event
-
 Function RegisterForShoutAttack(Form akForm) global native	
 Function UnregisterForShoutAttack(Form akForm) global native
 
@@ -220,8 +234,8 @@ EndEvent
 ```
 
 ### Skill Increase
-4.5.6 - Event had its params changed from String to Int as a workaround for only the first registered event recieving any events
-See [Actor Values](https://github.com/Ryan-rsm-McKenzie/CommonLibSSE/blob/master/include/RE/A/ActorValues.h) for list of skills
+* 4.5.6 - Event had its params changed from String to Int as a workaround for only the first registered event recieving any events
+* See [Actor Values](https://github.com/Ryan-rsm-McKenzie/CommonLibSSE/blob/master/include/RE/A/ActorValues.h) for list of skills
 ```papyrus
 Function RegisterForSkillIncrease(Form akForm) global native	
 Function UnregisterForSkillIncrease(Form akForm) global native
@@ -231,9 +245,8 @@ EndEvent
 ```
 
 ### Soul Trap
+* Event will fire after OnDying/OnDeath
 ```papyrus
-;Event will fire after OnDying/OnDeath
-
 Function RegisterForSoulTrapped(Form akForm) global native	
 Function UnregisterForSoulTrapped(Form akForm) global native
 	
@@ -262,9 +275,8 @@ EndEvent
 ## Depreciated
 
 ### Actor Reanimate
+* `Start` fires when actor is reanimated and `Stop` when the reanimate effect is dispelled
 ```papyrus
-;start fires when actor is reanimated and stop when the reanimate effect is dispelled
-
 Function RegisterForActorReanimateStart(Form akForm) global native	
 Function UnregisterForActorReanimateStart(Form akForm) global native
 
@@ -279,9 +291,8 @@ EndEvent
 ```		
 
 ### Actor Resurrect 
+* Fires when the target has been resurrected via script or console command
 ```papyrus
-;fires when the target has been resurrected via script or console command
-
 Function RegisterForActorResurrected(Form akForm) global native	
 Function UnregisterForActorResurrected(Form akForm) global native
 
