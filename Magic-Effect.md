@@ -1,7 +1,13 @@
-## Effect Archetypes
+## Getters
+### GetAssociatedForm
+* Gets associated form (Light for Light spells, Actor for Summon Creature...), if any
+```papyrus
+Form Function GetAssociatedForm(MagicEffect akMagicEffect) global native
+```
+## GetEffectArchetypeAsInt/String
 
 <details>
-  <summary>Click to expand!</summary>
+  <summary>Effect Archetypes</summary>
 
 | Archetype | Value
 | - | - |
@@ -54,12 +60,23 @@ GrabActor | 45
 VampireLord | 46
 </details>
 
-## Sound Types
-
-<details>
-  <summary>Click to expand!</summary>
-
-| Type| Value
+* Get effect archetype as string or integer	
+```papyrus
+int Function GetEffectArchetypeAsInt(MagicEffect akMagicEffect) global native
+String Function GetEffectArchetypeAsString(MagicEffect akMagicEffect) global native
+```
+### GetPrimaryActorValue
+* Gets primary actor value as string, if any (FrostResist, SpeedMult).
+```papyrus
+String Function GetPrimaryActorValue(MagicEffect akMagicEffect) global native
+```
+### GetSecondaryActorValue
+* Gets secondary actor value as string, if any.
+```papyrus
+String Function GetSecondaryActorValue(MagicEffect akMagicEffect) global native
+```
+### GetMagicEffectSound
+| Type | Index
 | - | - |
 Draw/Sheathe | 0
 Charge | 1
@@ -67,36 +84,20 @@ Ready | 2
 Release | 3
 Concentration Cast Loop | 4
 On Hit | 5
-</details>
-
-## Getters
-
+* Gets Sound attached to index of Sound type specified in magic effect.
 ```papyrus
-;Gets associated form (Light for Light spells, Actor for Summon Creature...), if any
-Form Function GetAssociatedForm(MagicEffect akMagicEffect) global native
-	
-;Gets effect archetype of magiceffect and returns as int (0-46).
-int Function GetEffectArchetypeAsInt(MagicEffect akMagicEffect) global native
-
-;Gets effect archetype of magiceffect and returns as String.
-String Function GetEffectArchetypeAsString(MagicEffect akMagicEffect) global native
-
-;Gets primary actor value as string, if any (FrostResist, SpeedMult).
-String Function GetPrimaryActorValue(MagicEffect akMagicEffect) global native
-
-;Gets secondary actor value as string, if any.
-String Function GetSecondaryActorValue(MagicEffect akMagicEffect) global native
-
-;Gets Sound attached to index of Sound type specified in magic effect.
 SoundDescriptor Function GetMagicEffectSound(MagicEffect akMagicEffect, int aiType) global native
 ```
 
 ## Setters
-
+### SetAssociatedForm
+* Sets associated form (Light for Light spells, Actor for Summon Creature...).
+* Can be None
 ```papyrus
-;Sets associated form (Light for Light spells, Actor for Summon Creature...). Can be None
 Function SetAssociatedForm(MagicEffect akMagicEffect, Form akForm) global native
-
-;Sets sound descriptor attached to index of Sound type specified in magic effect.
+```
+### SetMagicEffectSound
+* Sets sound descriptor attached to index of Sound type specified in magic effect.
+```papyrus
 Function SetMagicEffectSound(MagicEffect akMagicEffect, SoundDescriptor akSoundDescriptor, int aiType) global native
 ```
