@@ -1,3 +1,5 @@
+# Functions
+
 ## Getters
 
 ```papyrus
