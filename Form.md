@@ -1,5 +1,5 @@
 
-[Record Flags](https://en.uesp.net/wiki/Skyrim_Mod:Mod_File_Format#Records)
+[List of Record Flags](https://en.uesp.net/wiki/Skyrim_Mod:Mod_File_Format#Records)
 
 ## Getters
 
