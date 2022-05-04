@@ -1,6 +1,16 @@
-## Effect Shader Flags
+## Getters
+### GetAddonModels
+```papyrus
+Debris Function GetAddonModels(EffectShader akEffectShader) global native
+```
+### GetEffectShaderTotalCount
+* Returns the total number of effect shaders present/present and active (on objects) within the loaded area. 
+```papyrus
+int Function GetEffectShaderTotalCount(EffectShader akEffectShader, bool abActive) global native
+```
+### IsEffectShaderFlagSet
 <details>
-  <summary>Click to expand!</summary>
+  <summary>Flags</summary>
 
 | Flag | Value |
 | --- | --- |
@@ -21,76 +31,84 @@ kParticleGreyscaleAlpha | 0x00020000
 kUseBloodGeometry | 0x01000000
 </details>
 
-## Getters
-
 ```papyrus
-;Gets addon models
-Debris Function GetAddonModels(EffectShader akEffectShader) global native
-
-;Returns the total number of effect shaders present/present and active (on objects) within the loaded area. 
-int Function GetEffectShaderTotalCount(EffectShader akEffectShader, bool abActive) global native
-
-;Is effect shader flag set?
 bool Function IsEffectShaderFlagSet(EffectShader akEffectShader, int aiFlag) global native
-
-;Get fill texture
+```
+### GetMembraneFillTexture
+```papyrus
 String Function GetMembraneFillTexture(EffectShader akEffectShader) global native
-
-;Get holes texture
+```
+### GetMembraneHolesTexture
+```papyrus
 String Function GetMembraneHolesTexture(EffectShader akEffectShader) global native
-
-;Get membrane palette texture
+```
+### GetMembranePaletteTexture
+```papyrus
 String Function GetMembranePaletteTexture(EffectShader akEffectShader) global native
-
-;Gets full particle count.
+```
+### GetParticleFullCount
+```papyrus
 float Function GetParticleFullCount(EffectShader akEffectShader) global native
-
-;Get particle palette texture
+```
+### GetParticlePaletteTexture
+```papyrus
 String Function GetParticlePaletteTexture(EffectShader akEffectShader) global native
-
-;Get particle shader texture
+```
+### GetParticleShaderTexture
+```papyrus
 String Function GetParticleShaderTexture(EffectShader akEffectShader) global native
-
-;Gets persistent count.
+```
+### GetParticlePersistentCount
+```papyrus
 float Function GetParticlePersistentCount(EffectShader akEffectShader) global native
 ```
 
 ## Setters
-
+### ClearEffectShaderFlag
 ```papyrus
-;Clears effect shader flag.
 Function ClearEffectShaderFlag(EffectShader akEffectShader, int aiFlag) global native
-
-;Gets addon models
+```
+### SetAddonModel
+```papyrus
 Function SetAddonModels(EffectShader akEffectShader, Debris akDebris) global native
-
-;Set effect shader flag.
+```
+### SetEffectShaderFlag
+```papyrus
 Function SetEffectShaderFlag(EffectShader akEffectShader, int aiFlag) global native
-
-;Set membrane color key
+```
+### SetMembraneColorKeyData
+```papyrus
 Function SetMembraneColorKeyData(EffectShader akEffectShader, int aiColorKey, int[] aiRGB, float afAlpha, float afTime) global native
-
-;Set membrane fill texture
+```
+### SetMembraneFillTexture
+```papyrus
 Function SetMembraneFillTexture(EffectShader akEffectShader, String asTextureName) global native
-
-;Set membrane holes texture
+```
+### SetMembraneHolesTexture
+```papyrus
 Function SetMembraneHolesTexture(EffectShader akEffectShader, String asTextureName) global native
-
-;Set membrane palette texture
+```
+### SetMembranePaletteTexture
+```papyrus
 Function SetMembranePaletteTexture(EffectShader akEffectShader, String asTextureName) global native
-
-;Set particle color key
+```
+### SetParticleColorKeyData
+```papyrus
 Function SetParticleColorKeyData(EffectShader akEffectShader, int aiColorKey, int[] aiRGB, float afAlpha, float afTime) global native
-
-;Sets full particle count.
+```
+### SetParticleFullCount
+```papyrus
 Function SetParticleFullCount(EffectShader akEffectShader, float afParticleCount) global native
-
-;Set particle shader texture
+```
+### SetParticlePaletteTexture
+```papyrus
 Function SetParticlePaletteTexture(EffectShader akEffectShader, String asTextureName) global native
-
-;Sets persistent particle count.
+```
+### SetParticlePersistentCount
+```papyrus
 Function SetParticlePersistentCount(EffectShader akEffectShader, float afParticleCount) global native
-
-;Set particle shader texture
+```
+### SetParticleShaderTexture
+```papyrus
 Function SetParticleShaderTexture(EffectShader akEffectShader, String asTextureName) global native
 ```
