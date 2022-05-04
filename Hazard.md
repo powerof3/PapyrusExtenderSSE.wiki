@@ -1,8 +1,53 @@
-## Hazard Flags
-
-<details>
-  <summary>Click to expand!</summary>
-
+## Getters
+### GetHazardArt
+* Gets hazard art path, eg. "Effects/MyHazardArt.nif"
+```papyrus
+String Function GetHazardArt(Hazard akHazard) global native
+```
+### GetHazardIMOD
+* Get Hazard imagespace modifier
+```papyrus
+ImageSpaceModifier Function GetHazardIMOD(Hazard akHazard) global native
+```
+### GetHazardIMODRadius
+```papyrus
+float Function GetHazardIMODRadius(Hazard akHazard) global native
+```
+### GetHazardIPDS
+* Get hazard impact data set
+```papyrus 
+ImpactDataSet Function GetHazardIPDS(Hazard akHazard) global native
+```
+### GetHazardLifetime
+```papyrus
+float Function GetHazardLifetime(Hazard akHazard) global native
+```
+### GetHazardLight
+```papyrus
+Light Function GetHazardLight(Hazard akHazard) global native
+```
+### GetHazardLimit
+```papyrus
+int Function GetHazardLimit(Hazard akHazard) global native
+```
+### GetHazardRadius
+```papyrus
+float Function GetHazardRadius(Hazard akHazard) global native
+```
+### GetHazardSound
+```papyrus
+SoundDescriptor Function GetHazardSound(Hazard akHazard) global native
+```
+### GetHazardSpell
+```papyrus
+Spell Function GetHazardSpell(Hazard akHazard) global native
+```
+### GetHazardTargetInterval
+* Gets target interval (duration between casts)
+```papyrus
+float Function GetHazardTargetInterval(Hazard akHazard) global native
+```
+### IsHazardFlagSet
 | Flag | Value
 | - | - |
 None | 0
@@ -11,87 +56,61 @@ InheritDuration | 0x00000002
 AlignToNormal | 0x00000004 
 InheritRadius | 0x00000008
 DropToGround | 0x00000010
-</details>
-
-## Getters
-
 ```papyrus
-;Gets hazard art path, eg. "Effects/MyHazardArt.nif"
-String Function GetHazardArt(Hazard akHazard) global native
-
-;Gets associated IMOD
-ImageSpaceModifier Function GetHazardIMOD(Hazard akHazard) global native
-
-;Gets IMOD radius
-float Function GetHazardIMODRadius(Hazard akHazard) global native
-
-;Gets impact data set 
-ImpactDataSet Function GetHazardIPDS(Hazard akHazard) global native
-
-;Gets hazard lifetime
-float Function GetHazardLifetime(Hazard akHazard) global native
-
-;Gets hazard light
-Light Function GetHazardLight(Hazard akHazard) global native
-
-;Gets hazard limit
-int Function GetHazardLimit(Hazard akHazard) global native
-
-;Gets hazard radius
-float Function GetHazardRadius(Hazard akHazard) global native
-
-;Gets hazard sound
-SoundDescriptor Function GetHazardSound(Hazard akHazard) global native
-
-;Gets hazard spell
-Spell Function GetHazardSpell(Hazard akHazard) global native
-
-;Gets target interval (duration between casts)
-float Function GetHazardTargetInterval(Hazard akHazard) global native
-
-;Is hazard flag set?
 bool Function IsHazardFlagSet(Hazard akHazard, int aiFlag) global native
 ```
 
 ## Setters
-
+### ClearHazardFlag
 ```papyrus
-;Clears hazard flag
 Function ClearHazardFlag(Hazard akHazard, int aiFlag) global native
-
-;Sets hazard art path. Does not work on active hazards
+```
+### SetHazardArt
+* Sets hazard art path. Does not work on active hazards
+```papyrus
 Function SetHazardArt(Hazard akHazard, String asPath) global native
-
-;Set flag
+```
+### SetHazardFlag
+```papyrus
 Function SetHazardFlag(Hazard akHazard, int aiFlag) global native
-
-;Sets IMOD
+```
+### SetHazardIMOD
+```papyrus
 Function SetHazardIMOD(Hazard akHazard, ImageSpaceModifier akIMOD) global native
-
-;Sets IMOD radius
+```
+### SetHazardIMODRadius
+```papyrus
 Function SetHazardIMODRadius(Hazard akHazard, float afRadius) global native
-
-;Sets impact data set
+```
+### SetHazardIPDS
+```papyrus
 Function SetHazardIPDS(Hazard akHazard, ImpactDataSet akIPDS) global native
-
-;Sets hazard lifetime
+```
+### SetHazardLifetime
+```papyrus
 Function SetHazardLifetime(Hazard akHazard, float afLifetime) global native
-
-;Sets hazard light
+```
+### SetHazardLight
+```papyrus
 Function SetHazardLight(Hazard akHazard, Light akLight) global native
-
-;Sets hazard limit
+```
+### SetHazardLimit
+```papyrus
 Function SetHazardLimit(Hazard akHazard, int aiLimit) global native
-
-;Sets hazard radius
+```
+### SetHazardRadius
+```papyrus
 Function SetHazardRadius(Hazard akHazard, float afRadius) global native
-
-;Sets hazard sound
+```
+### SetHazardSound
+```papyrus
 Function SetHazardSound(Hazard akHazard, SoundDescriptor akSound) global native
-
-;Sets hazard spell
+```
+### SetHazardSpell
+```papyrus
 Function SetHazardSpell(Hazard akHazard, Spell akspell) global native
-
-;Sets hazard interval
+```
+### SetHazardTargetInterval
+```papyrus
 Function SetHazardTargetInterval(Hazard akHazard, float afInterval) global native
 ```
