@@ -1,10 +1,26 @@
-## Projectile Types
+## Getters
+### GetProjectileGravity
+* Usually 0.0 for non arrow projectiles.
+```papyrus
+float Function GetProjectileGravity(Projectile akProjectile) global native
+```
+### GetProjectileImpactForce
+```papyrus
+float Function GetProjectileImpactForce(Projectile akProjectile) global native
+```
+### GetProjectileRange
+```papyrus
+float Function GetProjectileRange(Projectile akProjectile) global native
+```
+###  GetProjectileSpeed
+```papyrus
+float Function GetProjectileSpeed(Projectile akProjectile) global native
+```
 
-<details>
-  <summary>Click to expand!</summary>
-
+### GetProjectileType
 | Projectile | Type
 | - | - |
+| None | 0
 | Missile | 1
 | Lobber | 2
 | Beam | 3
@@ -12,39 +28,24 @@
 | Cone | 5
 | Barrier | 6
 | Arrow | 7
-</details>
-
-## Getters
-
 ```papyrus
-;Gets projectile gravity (usually 0.0 for non arrow projectiles).
-float Function GetProjectileGravity(Projectile akProjectile) global native
-
-;Gets projectile impact force. 
-float Function GetProjectileImpactForce(Projectile akProjectile) global native
-
-;Gets projectile range.
-float Function GetProjectileRange(Projectile akProjectile) global native
-
-;Gets projectile speed.
-float Function GetProjectileSpeed(Projectile akProjectile) global native
-
-;Get projectile type. 0 if projectile is None.
 int Function GetProjectileType(Projectile akProjectile) global native
 ```
 
 ## Setters
-
+### SetProjectileGravity
 ```papyrus
-;Sets projectile gravity. 
 Function SetProjectileGravity(Projectile akProjectile, float afGravity) global native
-
-;Sets projectile impact force. 
+```
+### SetProjectileImpactForce
+```papyrus 
 Function SetProjectileImpactForce(Projectile akProjectile, float afImpactForce) global native
-
-;Sets projectile range.
+```
+### SetProjectileRange
+```papyrus
 Function SetProjectileRange(Projectile akProjectile, float afRange) global native
-
-;Sets projectile speed. 
+```
+### SetProjectileSpeed
+```papyrus 
 Function SetProjectileSpeed(Projectile akProjectile, float afSpeed) global native
 ```
