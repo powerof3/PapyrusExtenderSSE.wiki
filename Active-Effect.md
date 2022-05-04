@@ -202,7 +202,7 @@ Event OnObjectUnloaded(ObjectReference akRef, int aiFormType)
 EndEvent
 ```
 
-### OnWeaponHit
+### On WeaponHit
 
 Use SKSE's `LogicalAnd` to check if flag is set
 
