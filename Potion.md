@@ -1,4 +1,4 @@
-See [Spell](Spell) for more information
+See [Spell](Spell) for implementing `Add/RemoveMagicEffectToPotion`
 
 ## Setters
 
