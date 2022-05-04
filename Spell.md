@@ -3,7 +3,7 @@
 <details>
   <summary>Click to expand!</summary>
 
-| Projectile | Type
+| Type | Value
 | - | - |
 Spell | 0
 Disease | 1
