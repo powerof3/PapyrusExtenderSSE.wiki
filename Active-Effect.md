@@ -104,7 +104,7 @@ Event OnDragonSoulGained(float afSouls)
 EndEvent
 ```
 
-### OnHitEx
+### On Hit Ex
 See [Fallout 4's RegisterForHitEvent](https://www.creationkit.com/fallout4/index.php?title=RegisterForHitEvent_-_ScriptObject) for parameter definitions (Aliases are not allowed, only forms)
 ```papyrus
 ;Registers for hit events provided they match the filters (or not)
@@ -159,7 +159,7 @@ Event OnLocationDiscovery(String asRegionName, String asWorldspaceName)
 EndEvent
 ```
 
-### MagicEffectApplyEx
+### Magic Effect Apply Ex
 ```papyrus
 ;akEffectFilter : matching magic effect, keyword, or a formlist containing keywords/magic effects. Filter can be NONE (but then it'll be the same as a regular OnMagicApply event)
 ;abMatch : if true, the filter must match the hit, if false it must NOT match it (inverted filter)
