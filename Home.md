@@ -4,6 +4,13 @@ This contains documentation for each function added by Papyrus Extender.
 
 ## Usage
 
+### Version Checking
+
+```papyrus
+;(major,minor,patch / 5,1,0)
+int[] Function GetPapyrusExtenderVersion() global native
+```
+
 ### Functions
 
 ```papyrus
