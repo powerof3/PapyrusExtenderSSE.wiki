@@ -96,9 +96,6 @@ EndEvent
 * See [Fallout 4's RegisterForHitEvent](https://www.creationkit.com/fallout4/index.php?title=RegisterForHitEvent_-_ScriptObject) for parameter definitions (Aliases are not allowed, only forms)
 * `akAggressorFilter` also accepts race
 ```papyrus
-;Registers for hit events provided they match the filters (or not)
-;akAggressorFilter : also accepts race
-
 Function RegisterForHitEventEx(ActiveMagicEffect akActiveEffect, Form akAggressorFilter = None, Form akSourceFilter = None, Form akProjectileFilter = None, int aiPowerFilter = -1, int aiSneakFilter = -1, int aiBashFilter = -1, int aiBlockFilter = -1, bool abMatch = true) global native	
 
 Function UnregisterForHitEventEx(ActiveMagicEffect akActiveEffect, Form akAggressorFilter = None, Form akSourceFilter = None, Form akProjectileFilter = None, int aiPowerFilter = -1, int aiSneakFilter = -1, int aiBashFilter = -1, int aiBlockFilter = -1, bool abMatch = true) global native
