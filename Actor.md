@@ -195,99 +195,196 @@ bool Function IsSoulTrapped(Actor akActor) global native
 ```
 
 ## Setters
-		
+### AddAllEquippedItemsToArray	
 ```papyrus	
-;Adds all equipped items to array
 Form[] Function AddAllEquippedItemsToArray(Actor akActor) global native
-
-;Adds perks to the actorbase, works on leveled actors/unique NPCs. Function serializes data to skse cosave, so perks are applied correctly on loading/reloading saves.
+```
+### AddBasePerk
+* Adds perks to the actorbase, works on leveled actors/unique NPCs. 
+* Function serializes data to skse cosave, so perks are applied correctly on loading/reloading saves.
+```papyrus	
 bool Function AddBasePerk(Actor akActor, Perk akPerk) global native
-
-;Adds spells to actorbase, works on player/leveled actors/unique NPCs. Function serializes data to skse cosave, so spells are applied correctly on loading/reloading saves.
+```
+### AddBaseSpell
+* Adds spells to actorbase
+* Function serializes data to skse cosave.
+```papyrus	
 bool Function AddBaseSpell(Actor akActor, Spell akSpell) global native
+```
+### BlendColorWithSkinTone
+<details>
+  <summary>Blend Modes</summary>
 
-;Blends existing skin color with specified color, using photoshop blend formulas, with alpha (opacity).
-;If true, autoLuminance calculates skin tone relative luminance. The opacity value is then used as a multiplier on top of that, final value is clamped to 0-1
-;If false, only opacity will be used. Recommend to use autoluminance because colors will not blend well for all skin tones using flat values. 
+| Mode | Value
+| -------------  | ---------
+Darken | 0
+Multiply | 1
+ColorBurn | 2
+LinearBurn | 3
+DarkerColor | 4
+Lighten | 5
+Screen | 6
+ColorDodge | 7
+LinearDodge | 8
+LighterColor | 9	
+Overlay | 10
+SoftLight | 11
+HardLight | 12
+VividLight | 13
+LinearLight | 14
+PinLight | 15
+HardMix | 16	
+Difference | 17
+Exclusion | 18
+Subtract | 19
+Divide | 20
+</details>
+
+* Blends existing skin color with specified color, using photoshop blend formulas, with alpha (opacity).
+* If true, autoLuminance calculates skin tone relative luminance. The opacity value is then used as a multiplier on top of that, final value is clamped to 0-1
+* If false, only opacity will be used. Recommend to use autoluminance because colors will not blend well for all skin tones using flat values. 
+```papyrus
 Function BlendColorWithSkinTone(Actor akActor, ColorForm akColor, int aiBlendMode, bool abAutoLuminance, float afOpacity) global native
-	
-;Decapitates living and dead actors. Living actors will not die when this is called!
+```
+### DecapitateActor	
+* Decapitates living and dead actors. Living actors will not die when this is called!
+```papyrus
 Function DecapitateActor(Actor akActor) global native
-
-;0 - EnableAI + toggling record hits flags so they don't go flying 300 feet when unfrozen.
-;1 - Paralyzes actor and makes them ragdoll, even when dead.
+```
+### FreezeActor
+| Type | Description
+| --- | --- |
+0 | Disables AI (freeze in place)
+1 | Paralyze (Paralyze with stiff ragdoll)
+```papyrus
 Function FreezeActor(Actor akActor, int type, bool abFreeze) global native
-	
-;Quick and dirty hack to instantly kill the actor and set as dead.
+```
+### KillNoWait	
+* Quick and dirty hack to instantly kill the actor and set as dead.
+```papyrus
 Function KillNoWait(Actor akActor) global native
-
-;DEPRECIATED
-;Blends existing skin color with specified color. 
-;True - intensity is manually calculated using percentage 0-1.0, False - automatically calculated using skin tone luminance 
-Function MixColorWithSkinTone(Actor akActor, ColorForm akColor, bool abManualMode, float afPercentage) global native
-	
-;Batch added spell removal, filtered by optional mod name, and keyword array (matching any keyword or all of them)
+```
+### RemovedAddedSpells
+* Batch added spell removal, filtered by optional mod name, and keyword array (matching any keyword or all of them)
+```papyrus
 Function RemoveAddedSpells(Actor akActor, String modName, Keyword[] keywords, bool abMatchAll) global native
-
-;Removes perks from the actorbase
-;Perk effects may not be removed from unique actors, more testing required.
-;Function serializes data to skse cosave, so perks are applied correctly on loading/reloading saves.
+```
+### RemoveBasePerk
+* Perk effects may not be removed from unique actors, more testing required.
+* Function serializes data to skse cosave
+```papyrus
 bool Function RemoveBasePerk(Actor akActor, Perk akPerk) global native
-
-;Removes spells from the actorbase, works on player/leveled actors/unique NPCs. Function serializes data to skse cosave, so spells are applied correctly on loading/reloading saves.
+```
+### RemoveBaseSpell
+* Function serializes data to skse cosave
+```papyrus
 bool Function RemoveBaseSpell(Actor akActor, Spell akSpell) global native
-	
-;Replaces specified source textureset on worn armor with target textureset. Lasts for one single gaming session.
-;If texture type is -1, the entire textureset is replaced, otherwise the texture map specified at [textureType] index is replaced (diffuse is 0, normal is 1...)
+```
+### ReplaceArmorTextureSet	
+* Replaces specified source textureset on worn armor with target textureset.
+* If texture type is -1, the entire textureset is replaced.
+* Otherwise the texture map specified at [textureType] index is replaced (diffuse is 0, normal is 1...)
+```papyrus
 Function ReplaceArmorTextureSet(Actor akActor, Armor akArmor, TextureSet akSourceTXST, TextureSet akTargetTXST, int aiTextureType = -1) global native
-
-;Replaces face textureset. Lasts one gaming session. Can be applied to non-unique actors.
-;If texture type is -1, the entire textureset is replaced, otherwise the texture map specified at [textureType] index is replaced. Replacing the entire textureset may cause a visible neckseam.
+```
+### ReplaceFaceTextureset
+* Replaces face textureset. Can be applied to non-unique actors.
+* If texture type is -1, the entire textureset is replaced
+* Otherwise the texture map specified at [textureType] index is replaced. 
+* Replacing the entire textureset may cause a visible neckseam.
+```papyrus
 Function ReplaceFaceTextureSet(Actor akActor, TextureSet akMaleTXST, TextureSet akFemaleTXST, int aiTextureType = -1) global native
-
-;Replaces skin textureset for given slotmask (ie. body/hand). Lasts one gaming session. Has to be reapplied when re-equipping armor.
-;If texture type is -1, the entire textureset is replaced, otherwise the texture map specified at [textureType] index is replaced.
+```
+### ReplaceSkinTextureSet
+* Replaces skin textureset for given slotmask (ie. body/hand). 
+* Has to be reapplied when re-equipping armor.
+* If texture type is -1, the entire textureset is replaced, otherwise the texture map specified at [textureType] index is replaced.
+```papyrus
 Function ReplaceSkinTextureSet(Actor akActor, TextureSet akMaleTXST, TextureSet akFemaleTXST, int aiSlotMask, int aiTextureType = -1) global native
-
-;Checks for NiExtraData nodes on actor - PO3_TINT/PO3_ALPHA/PO3_TXST/PO3_TOGGLE/PO3_SHADER
-;Stops all effect shaders and
-;PO3_TINT - resets tint, rebuilds facegen if actor is player
-;PO3_ALPHA - resets skin alpha
-;PO3_TXST - resets texturesets with texturepaths containing folderName
-;PO3_TOGGLE - unhides all children of nodes that were written to the extraData
-;PO3_SHADER - recreates the original shader type (as close as possible, projectedUV params are not restored)
+```
+### ResetActor3DData
+| ExtraData | Description
+| --- | --- |
+PO3_TINT | resets tint, rebuilds facegen if actor is player
+PO3_ALPHA | resets skin alpha
+PO3_TXST | resets texture-sets with texturepaths containing `folderName`
+PO3_TOGGLE | unhides all children of nodes that were written to the extraData
+PO3_SHADER | recreates the original shader type (as close as possible, projectedUV params are not restored)
+* Checks if the following NiExtraData is present on the actor, and if so, resets it
+* Effect Shaders are also cleared
+```papyrus
 bool Function ResetActor3D(Actor akActor, String asFolderName) global native
-
-;0.0 disables refraction, 1.0 is max refraction
+```
+### SetActorRefraction
+* Ranges from 0.0 - 1.0
+```papyrus
 Function SetActorRefraction(Actor akActor, float afRefraction) global native
-
-;Sets hair color on actor. Changes may persist throughout gaming session, even when reloading previous saves.
+```
+### SetHairColor
+*Changes may persist throughout gaming session, even when reloading previous saves.
+```papyrus
 Function SetHairColor(Actor akActor, ColorForm akColor) global native
-
-;Sets headpart's mesh alpha. Doesn't work for some hair types and heterochromic eyes
+```
+### SetHeadPartAlpha
+* See [HeadPart](https://www.creationkit.com/index.php?title=GetType_-_HeadPart)
+* Doesn't work for some hair types and heterochromic eyes
+```papyrus
 Function SetHeadPartAlpha(Actor akActor, int aiPartType, float afAlpha) global native
-
-;Sets textureset belonging to headpart, if any. 
-Function SetHeadPartTextureSet(Actor akActor, TextureSet headpartTXST, int aiType) global native	
-
-;Sets velocity of the actor. May not take place immediately.
+```
+### SetHeadPartTextureSet
+* See [HeadPart](https://www.creationkit.com/index.php?title=GetType_-_HeadPart)
+```papyrus
+Function SetHeadPartTextureSet(Actor akActor, TextureSet headpartTXST, int aiType) global native
+```	
+### SetLinearVelocity
+* Sets actor velocity.
+```papyrus
 Function SetLinearVelocity(Actor akActor, float afX, float afY, float afZ) global native
-
-;Sets local gravity of the actor. Negative values will cause them to fly. May not take place immediately.
+```
+### SetLocalGravityActor
+* Sets actor gravity. 
+* Negative values will cause them to fly. 
+```papyrus
 Function SetLocalGravityActor(Actor akActor, float afValue, bool abDisableGravityOnGround) global native
-
-;Sets alpha on face, base skin form and armor meshes with visible skin. Has to be re-applied when armor is un/re-equipped.
+```
+### SetSkinAlpha
+* Sets alpha on face, base skin form and armor meshes with visible skin. 
+* Has to be re-applied when armor is un/re-equipped.
+```papyrus
 Function SetSkinAlpha(Actor akActor, float afAlpha) global native
-
-;Sets skin color (face and body). Has to be re-applied when armor is un/re-equipped.
+```
+### SetSkinColor
+* Sets skin color (face and body). 
+* Face shader is switched to `FaceGenRGBTint` to allow tint changes. Tintmasks will no longer work.
+* Has to be re-applied when armor is un/re-equipped.
+```papyrus
 Function SetSkinColor(Actor akActor, ColorForm akColor) global native
+```
 
-;Sets the flag used by the game to determine soul trapped NPCs
+### SetSoulTrapped
+* Sets the flag used by the game to determine soul trapped NPCs
+```papyrus
 Function SetSoulTrapped(Actor akActor, bool abTrapped) global native
-
-;Toggles any hair wigs (geometry with hair shader) found on slots Hair/LongHair
+```
+### ToggleHairWigs
+* Toggles any hair wigs (geometry with hair shader) found on slots Hair/LongHair
+```papyrus
 Function ToggleHairWigs(Actor akActor, bool abDisable) global native
-
-;Unequips all armor of type, optionally skipping biped slots.
+```
+### UnequipAllOfType
+| Types | Value
+| -------------  | ---------
+Light | 0
+Heavy | 1
+Clothing | 2
+* Unequips all armor of type, optionally skipping biped slots.
+```papyrus
 Function UnequipAllOfType(Actor akActor, int afArmorType, int[] aiSlotsToSkip) global native
+```
+## Depreciated
+### MixColorWithSkinTone
+* Blends existing skin color with specified color. 
+* True - intensity is manually calculated using percentage 0-1.0, False - automatically calculated using skin tone luminance 
+```papyrus
+Function MixColorWithSkinTone(Actor akActor, ColorForm akColor, bool abManualMode, float afPercentage) global native
 ```
