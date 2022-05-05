@@ -42,13 +42,13 @@ Actor Property Bob Auto
 
 Event OnInit()
 
-	RegisterForHitEventEx(self, Bob)
+	RegisterForHitEventEx(self, Bob, aiPowerFilter = 1)
 	
 endEvent
 
 Event OnHitEx(ObjectReference akAggressor, Form akSource, Projectile akProjectile, bool abPowerAttack, bool abSneakAttack, bool abBashAttack, bool abHitBlocked)
 
-	Debug.Notification("Bob just hit me!");
+	Debug.Notification("Bob just hit me with a power attack!");
 
 EndEvent
 ```
