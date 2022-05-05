@@ -30,3 +30,25 @@ Event OnEffectStart(Actor akCaster, Actor akTarget)
 	
 endEvent
 ```
+
+### Events
+
+```papyrus
+Scriptname myScriptName extends ReferenceAlias  
+
+import PO3_Events_Alias
+
+Actor Property Bob Auto
+
+Event OnInit()
+
+	RegisterForHitEventEx(self, Bob)
+	
+endEvent
+
+Event OnHitEx(ObjectReference akAggressor, Form akSource, Projectile akProjectile, bool abPowerAttack, bool abSneakAttack, bool abBashAttack, bool abHitBlocked)
+
+	Debug.Notification("Bob just hit me!");
+
+EndEvent
+```
