@@ -1,112 +1,196 @@
-See [Actor Types](Actor-Types)
-
 ## Getters
-
+### GetActiveEffects
+* Gets all magiceffects currently on the actor. Filters out inactive and hideinui spells.
 ```papyrus
-;Gets all magiceffects currently on the actor. Filters out inactive and hideinui spells.
 MagicEffect[] Function GetActiveEffects(Actor akActor, bool abShowInactive = false) global native
-
+```
+### GetActorAlpha
+```papyrus
 float Function GetActorAlpha(Actor akActor) global native
-
+```
+### GetActorRefraction
+```papyrus
 float Function GetActorRefraction(Actor akActor) global native
-
-;Gets actor state 
+```
+### GetActorState
+| Type | Value
+| -------------  | ---------
+Alive | 0
+Dying | 1
+Dead | 2
+Unconscious | 3
+Reanimate | 4
+Recycle | 5
+Restrained | 6
+EssentialDown | 7
+Bleedout | 8
+* Gets actor life state 
+```papyrus
 int Function GetActorState(Actor akActor) global native
-
-;Gets actor soul size
+```
+### GetActorSoulSize
+* Gets actor soul size
+```papyrus
 int Function GetActorSoulSize(Actor akActor) global native
-
-;Gets actor value modifier. 0 - permanent, 1 - temporary, 2 - damage
+```
+### GetActorValueModifier
+| Type | Value
+| -------------  | ---------
+Permanent | 0
+Temporary| 1
+Damage | 2
+```papyrus
 float Function GetActorValueModifier(Actor akActor, int aiModifier, String asActorValue) global native
-
-;Gets actor critical stage
+```
+### GetCriticalStage
+* See [SetCriticalStage](https://www.creationkit.com/index.php?title=SetCriticalStage_-_Actor)
+```papyrus
 int Function GetCriticalStage(Actor akActor) global native
-	
-;Gets all allies of the actor, if in combat
+```
+### GetCombatAllies	
+```papyrus
 Actor[] Function GetCombatAllies(Actor akActor) global native
-
-;Gets all targets of the actor, if in combat
+```
+### GetCombatTargets
+```papyrus	
 Actor[] Function GetCombatTargets(Actor akActor) global native
-
-;Gets all current summons commanded by this actor
+````
+### GetCommandedActors
+* Gets all summons commanded by this actor
+```papyrus
 Actor[] Function GetCommandedActors(Actor akActor) global native
-
-;Gets the owner of summoned actor
+```
+### GetCommandingActor
+* Gets the owner of summoned actor
+```papyrus
 Actor Function GetCommandingActor(Actor akActor) global native
-
-;Gets current equipped ammo
+```
+### GetEquippedAmmo
+```papyrus
 Ammo Function GetEquippedAmmo(Actor akActor) global native
-
-;checks if the equipped weapon is poisoned
+```
+### GetEquippedWeaponIsPoisoned
+* Checks if the equipped weapon is poisoned
+```papyrus
 bool Function GetEquippedWeaponIsPoisoned(Actor akActor, bool abLeftHand) global native	
-
-;gets poison on equipped weapon
+```
+### GetEquippedWeaponPoison
+```papyrus
 Potion Function GetEquippedWeaponPoison(Actor akActor, bool abLeftHand) global native	
-
-;gets poison dose count on equipped weapon
+```
+### GetEquippedWeaponPoisonCount
+* Gets poison dose on equipped weapon
+```papyrus
 int Function GetEquippedWeaponPoisonCount(Actor akActor, bool abLeftHand) global native	
-
-;Gets current hair color on actor. Fails if hair headpart doesn't exist
+```
+### GetHairColor
+* Gets current hair color on actor. 
+* Fails if hair headpart doesn't exist
+```papyrus
 ColorForm Function GetHairColor(Actor akActor) global native
-
-;Gets textureset belonging to headpart, if any. 
+```
+### GetHeadPartTextureSet
+```papyrus
 TextureSet Function GetHeadPartTextureSet(Actor akActor, int aiType) global native
-
-;Gets the actor's local gravity.
+```
+### GetLocalGravityActor
+* Gets the actor's current gravity.
+```papyrus
 Float Function GetLocalGravityActor(Actor akActor) global native
-
-;Get the mount that the actor is riding on
+```
+### GetMount
+* Get the mount that the actor is riding
+```papyrus
 Actor Function GetMount(Actor akActor) global native
-
-;Gets object under actor's feet (eg. table). Does not work if the player is standing on the ground.
+```
+### GetObjectUnderFeet
+* Gets object under actor's feet (eg. table). 
+* Does not work if the player is standing on the ground.
+```papyrus
 ObjectReference Function GetObjectUnderFeet(Actor akActor) global native
-
-;Returns true if the actor is offering services (ie. barter)
+```
+### GetOffersServices
+* Returns true if the actor is offering services (ie. barter)
+```papyrus
 bool Function GetOffersServices(Actor akActor) global native
-
-;Get the current rider of the mount
+```
+### GetRider
+* Get the current rider of the mount
+```papyrus
 Actor Function GetRider(Actor akActor) global native
-
-;Gets actual current package on actor, including internal packages used by the game (see GetPackageType below)
+```
+### GetRunningPackage
+* Gets actual current package on actor, including internal packages used by the game (see [Package](Package))
+```papyrus
 Package Function GetRunningPackage(Actor akActor) global native
-
-;Gets current skin color on actor. 
+```
+### GetSkinColor
+```papyrus
 ColorForm Function GetSkinColor(Actor akActor) global native
-	
-;Similar to GetTimeDead console command. Returns 0.0 if actor is alive
+```
+### GetTimeDead	
+* How long the actor has been dead for
+* Returns 0.0 if actor is alive
+```papyrus
 float Function GetTimeDead(Actor akActor) global native
-
-;Returns time of death in game days passed
+```
+### GetTimeOfDeath
+* Returns time of death in game days passed
+```papyrus
 float Function GetTimeOfDeath(Actor akActor) global native
-
-;Get vendor faction of actor, if any
+```
+### GetVendorFaction
+* Get vendor faction of actor
+```papyrus
 Faction Function GetVendorFaction(Actor akActor) global native
-
-;HasSpell but checks if the spell is present on the actor (i.e active and not dispelled)
+```
+### HasActiveSpell
+* HasSpell but checks if the spell is present on the actor (i.e active and not dispelled)
+```papyrus
 bool Function HasActiveSpell(Actor akActor, Spell akSpell) global native
-	
-;Returns whether the actor is in deferred kill mode
+```
+### HasDeferredKill
+* Returns whether the actor is in deferred kill mode
+```papyrus	
 bool Function HasDeferredKill(Actor akActor) global native
-
-;Checks if activemagiceffect with given archetype is present on actor. Archetype MUST be typed as given below.
+```
+### HasMagicEffectWithArchetype
+* Checks if activemagiceffect with given archetype is present on actor. See [Magic Effect](Magic-Effect)
+```papyrus	
 bool Function HasMagicEffectWithArchetype(Actor akActor, String asArchetype) global native
-
-;Returns if the actor has skin/armor with skin present
+```
+### HasSkin
+* Returns if the actor is naked or has armor showing skin
+```papyrus	
 bool Function HasSkin(Actor akActor, Armor akArmorToCheck) global native
-
-;Returns whether the actor is in cell water or lava
+```
+### IsActorInWater
+* Returns whether the actor is in cell water or lava
+```papyrus	
 bool Function IsActorInWater(Actor akActor) global native
-
-;Returns whether the actor is underwater
+```
+### IsActorUnderwater
+```papyrus		
 bool Function IsActorUnderwater(Actor akActor) global native
-
-;Returns whether limb is gone (i.e, the head, but adding the whole enum in case someone expands the dismemberment system in the future)
+```
+### IsLimbGone
+| Limb | Value
+| -------------  | ---------
+None | -1
+Torso | 0
+Head | 1
+* Returns whether limb is gone (i.e, the head)
+```papyrus
 bool Function IsLimbGone(Actor akActor, int aiLimb) global native
-
-;Returns whether the actor is a quadruped
+```
+### IsQuadruped
+* Is actor a quadruped?
+```papyrus	
 bool Function IsQuadruped(Actor akActor) global native
-	
-;Returns whether target is soul trapped / capable of being soul trapped successfully (if using mods that bypass vanilla soul trap system).
+```
+### IsSoulTrapped
+* Returns whether target is soul trapped / capable of being soul trapped successfully (if using mods that bypass vanilla soul trap system).
+```papyrus	
 bool Function IsSoulTrapped(Actor akActor) global native
 ```
 
