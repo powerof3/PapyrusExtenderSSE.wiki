@@ -197,10 +197,9 @@ kDisableWeapon | 1024
 kSneakAttack | 2048
 kIgnoreCritical | 4096
 kPredictDamage | 8192
-kPredictBaseDamage | 16384
-kBash | 32768
-kTimedBash | 65536
-kPowerAttack | 131072
+kBash | 16384
+kTimedBash | 32768
+kPowerAttack | 65536
 kMeleeAttack | 262144
 kRicochet | 524288
 kExplosion | 1048576
