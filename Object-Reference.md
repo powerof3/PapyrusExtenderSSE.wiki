@@ -266,6 +266,11 @@ Function AddKeywordToRef(ObjectReference akRef, Keyword akKeyword) global native
 ```papyrus
 Function MoveToNearestNavmeshLocation(ObjectReference akRef) global native
 ```
+### RemoveAllModItems			
+* Remove all mod added items from this reference, optionally only unequipping them
+```papyrus
+Function RemoveAllModItems(ObjectReference akRef, String asModName, bool abOnlyUnequip = false) global native
+```
 ### RemoveKeywordFromRef			
 * Wrapper function for [RemoveKeywordFromForm](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Form#removekeywordfromform).
 ```papyrus
