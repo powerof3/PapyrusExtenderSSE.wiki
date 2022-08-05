@@ -28,6 +28,11 @@ String Function GetDescription(Form akForm) global native
 ```papyrus
 String Function GetFormEditorID(Form akForm) global native
 ```
+### GetFormModName
+* Get name of the mod the form originates from (or was last modified by)
+```papyrus
+String Function GetFormModName(Form akForm, bool abLastModified) global native
+```
 ### IsFormInMod
 * Returns whether the form is part of mod
 ```papyrus
