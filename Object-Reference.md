@@ -211,6 +211,11 @@ Form[] Function GetQuestItems(ObjectReference akRef, bool abNoEquipped = false, 
 ```papyrus
 Alias[] Function GetRefAliases(ObjectReference akRef) global native
 ```
+### GetRefCount
+* Get object reference count (eg. number of stacked items when dropped from inventory)
+```papyrus
+int Function GetRefCount(ObjectReference akRef) global native
+```
 ### GetStoredSoulSize
 * Returns the size of the stored soul in a soulgem objectreference
 ```papyrus	
@@ -243,6 +248,11 @@ bool Function IsLoadDoor(ObjectReference akRef) global native
 ### IsQuestItem
 ```papyrus	
 bool Function IsQuestItem(ObjectReference akRef) global native
+```
+### IsRefInWater
+* Returns whether the object reference (or actor) is in water. Function may be unreliable if object bounds are incorrect
+```papyrus	
+bool Function IsRefInWater(ObjectReference akRef) global native
 ```
 ### IsVIP
 * Is a VIP (actor that is needed by quest)?
