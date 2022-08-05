@@ -18,7 +18,7 @@ Out | 3
 OutLeadIn | 4
 Queued | 5
 GetUp | 6
-kDown | 7
+Down | 7
 * Gets actor knock down state 
 ```papyrus
 int Function GetActorKnockState(Actor akActor) global native
