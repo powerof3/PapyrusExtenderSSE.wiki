@@ -8,6 +8,21 @@ MagicEffect[] Function GetActiveEffects(Actor akActor, bool abShowInactive = fal
 ```papyrus
 float Function GetActorAlpha(Actor akActor) global native
 ```
+### GetActorKnockState
+| Type | Value
+| -------------  | ---------
+Normal | 0
+Explode | 1
+ExplodeLeadIn | 2
+Out | 3
+OutLeadIn | 4
+Queued | 5
+GetUp | 6
+kDown | 7
+* Gets actor knock down state 
+```papyrus
+int Function GetActorKnockState(Actor akActor) global native
+```
 ### GetActorRefraction
 ```papyrus
 float Function GetActorRefraction(Actor akActor) global native
@@ -211,6 +226,11 @@ bool Function AddBasePerk(Actor akActor, Perk akPerk) global native
 ```papyrus	
 bool Function AddBaseSpell(Actor akActor, Spell akSpell) global native
 ```
+### ApplyPoisonToEquippedWeapon
+* Applies poison with specified dose to the equipped weapon. Weapon must not have poison applied (to modify existing poisons, see `SetEquippedWeaponPoison`)
+```papyrus
+bool Function ApplyPoisonToEquippedWeapon(Actor akActor, Potion akPoison, int aiCount, bool abLeftHand) global native
+```
 ### BlendColorWithSkinTone
 <details>
   <summary>Blend Modes</summary>
@@ -319,6 +339,16 @@ bool Function ResetActor3D(Actor akActor, String asFolderName) global native
 * Ranges from 0.0 - 1.0
 ```papyrus
 Function SetActorRefraction(Actor akActor, float afRefraction) global native
+```
+### SetEquippedWeaponPoison
+* Set poison on equipped weapon (weapon must have poison already applied)
+```papyrus
+bool Function SetEquippedWeaponPoison(Actor akActor, Potion akPoison, bool abLeftHand) global native	
+```
+### SetEquippedWeaponPoisonCount
+* Set poison dose on equipped weapon (weapon must have poison already applied)
+```papyrus
+bool Function SetEquippedWeaponPoisonCount(Actor akActor, int aiCount, bool abLeftHand) global native	
 ```
 ### SetHairColor
 *Changes may persist throughout gaming session, even when reloading previous saves.
