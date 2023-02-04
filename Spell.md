@@ -10,7 +10,7 @@ LesserPower | 3
 Ability | 4
 Poison | 5
 Addiction | 6
-Voice | 7
+Voice | 11
 * Returns spell type.
 ```papyrus
 int Function GetSpellType(Spell akSpell) global native
