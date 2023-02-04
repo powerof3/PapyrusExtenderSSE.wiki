@@ -9,7 +9,11 @@ Power | 2
 LesserPower | 3
 Ability | 4
 Poison | 5
-Addiction | 6
+Enchantment | 6
+Potion | 7
+Ingredient | 8
+LeveledSpell | 9
+Addiction | 10
 Voice | 11
 * Returns spell type.
 ```papyrus
