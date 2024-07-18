@@ -254,6 +254,13 @@ bool Function IsQuestItem(ObjectReference akRef) global native
 ```papyrus	
 bool Function IsRefInWater(ObjectReference akRef) global native
 ```
+
+### IsRefUnderWater
+* Returns whether the object reference (or actor) is under water. Function may be unreliable if object bounds are incorrect
+```papyrus	
+bool Function IsRefUnderwater(ObjectReference akRef) global native
+```
+
 ### IsVIP
 * Is a VIP (actor that is needed by quest)?
 ```papyrus
