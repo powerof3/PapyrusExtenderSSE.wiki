@@ -115,3 +115,8 @@ Function ClearCachedFactionFightReactions() global native
 ```papyrus
 Function SetLocalGravity(float afXAxis, float afYAxis, float afZAxis) global native
 ```
+### UpdateCrosshairs
+* Refreshes crosshair text and other elements
+```papyrus
+Function UpdateCrosshairs() global native
+```
