@@ -1,4 +1,16 @@
 # Functions
+### GetActiveEffectSpell
+* Returns the spell or form responsible for this active effect
+```papyrus
+Form Function GetActiveEffectSpell(ActiveMagicEffect akActiveEffect)  global native
+```
+
+### GetScriptsAttachedToActiveEffect
+* Returns all scripts attached to this active effect.
+```papyrus
+String[] Function GetScriptsAttachedToActiveEffect(ActiveMagicEffect akActiveEffect) global native
+```
+
 ### IsScriptAttachedToActiveEffect
 * Returns whether the activeEffect has script attached. If scriptName is empty, it will return if the activeEffect has any non-base scripts attached
 ```papyrus
