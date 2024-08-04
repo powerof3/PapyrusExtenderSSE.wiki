@@ -284,6 +284,28 @@ Function FreezeActor(Actor akActor, int type, bool abFreeze) global native
 ```papyrus
 Function KillNoWait(Actor akActor) global native
 ```
+### LaunchArrow
+| Type | Description
+| --- | --- |
+-1 | Uses node name or default weapon node if empty
+0 | Left hand node
+1 | Right hand node
+2 | Head node
+* Launch arrow from given node (with optional target and poison applied)
+```papyrus
+Function LaunchArrow(Actor akActor, Ammo akAmmo, Weapon akWeapon, String asNodeName = "", int aiSource = -1, ObjectReference akTarget = None, Potion akPoison = None) global native
+```
+### LaunchSpell
+| Type | Description
+| --- | --- |
+0 | Left hand
+1 | Right hand
+2 | Voice
+3 | Instant
+* Launch spell projectile from casting source
+```papyrus
+Function LaunchSpell(Actor akActor, Spell akSpell, int aiSource) global native
+```
 ### RemovedAddedSpells
 * Batch added spell removal, filtered by optional mod name, and keyword array (matching any keyword or all of them)
 ```papyrus
