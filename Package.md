@@ -6,7 +6,7 @@
 | Package | Type
 | - | - |
 | None | -1
-| Find | 0
+| Explore | 0
 | Follow | 1
 | Escort | 2
 | Eat | 3
@@ -23,7 +23,7 @@
 | Guard | 14
 | Dialogue | 15
 | UseWeapon | 16
-| Find2 | 17
+| Find | 17
 | Package | 18
 | PackageTemplate | 19
 | Activate | 20
@@ -32,10 +32,10 @@
 | Trespass | 23
 | Spectator | 24
 | ReactToDead | 25
-| GetUpFromChair | 26
+| GetUpFromChairBed | 26
 | DoNothing | 27
 | InGameDialogue | 28
-| Surface |  29
+| Surface | 29
 | SearchForAttacker | 30
 | AvoidPlayer | 31
 | ReactToDestroyedObject | 32
@@ -44,7 +44,12 @@
 | PickPocketWarning | 35
 | MovementBlocked | 36
 | VampireFeed | 37
-| CannibalFeed | 38
+| Cannibal | 38
+| Landing | 39
+| Unused | 40
+| MountActor | 41
+| DismountActor | 42
+| ClearMountPosition | 43
 </details>
 
 * Gets package type. Returns -1 if package is None
