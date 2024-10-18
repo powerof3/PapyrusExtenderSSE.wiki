@@ -17,3 +17,7 @@ Function RemoveMagicEffectFromPotion(Potion akPotion, MagicEffect akMagicEffect,
 ```papyrus
 Function RemoveEffectItemFromPotion(Potion akPotion, Potion akPotionToMatchFrom, int aiIndex) global native
 ```
+### SetPotionMagicEffect
+```papyrus
+Function SetPotionMagicEffect(Potion akPotion, MagicEffect akMagicEffect, int aiIndex) global native
+```
