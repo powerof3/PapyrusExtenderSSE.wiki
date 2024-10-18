@@ -20,3 +20,8 @@ Function ShowMenu(String asMenuName) global native
 ```papyrus
 Function HideMenu(String asMenuName) global native
 ```
+### ToggleOpenSleepWaitMenu
+* Display or hide `Sleep/Wait` menu
+```papyrus
+Function ToggleOpenSleepWaitMenu(bool abOpenSleepMenu) global native
+```
