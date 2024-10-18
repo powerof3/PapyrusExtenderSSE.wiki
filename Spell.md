@@ -56,3 +56,7 @@ Function SetSpellCastingType(Spell akSpell, int aiType) global native
 ```papyrus
 Function SetSpellDeliveryType(Spell akSpell, int aiType) global native
 ```
+### SetSpellMagicEffect
+```papyrus
+Function SetSpellMagicEffect(Spell akSpell, MagicEffect akMagicEffect, int aiIndex) global native
+```
