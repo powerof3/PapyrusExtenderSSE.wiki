@@ -19,3 +19,7 @@ global native
 ```papyrus
 Function RemoveEffectItemFromScroll(Scroll akScroll, Scroll akScrollToMatchFrom, int aiIndex) global native
 ```
+### SetScrollMagicEffect
+```papyrus
+Function SetScrollMagicEffect(Scroll akScroll, MagicEffect akMagicEffect, int aiIndex) global native
+```
