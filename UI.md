@@ -5,7 +5,11 @@
 ```papyrus
 ObjectReference Function GetMenuContainer() global native
 ```
-
+### IsShowingMenus
+* Returns whether menus are visible (eg. check if menus are hidden using `tm` console command)
+```papyrus
+Bool Function IsShowingMenus() global native
+```
 ## Setter
 
 ### ShowMenu
