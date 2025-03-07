@@ -1,6 +1,8 @@
 # Papyrus Extender SSE
 
 ## Contents
+-[Home](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Home)
+
 - [Active Effect](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Active-Effect)
 - [Actor](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Actor)
 - [ActorBase](https://github.com/powerof3/PapyrusExtenderSSE/wiki/ActorBase)
