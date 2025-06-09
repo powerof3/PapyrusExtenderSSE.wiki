@@ -4,6 +4,11 @@
 ```papyrus
 int[] Function GetAllQuestObjectives(Quest akQuest) global native
 ```
+### GetAllQuestStages
+* Get all quest stages
+```papyrus
+int[] Function GetAllQuestStages(Quest akQuest) global native
+```
 ## Setters
 ### SetObjectiveText
 * Set quest objective text
