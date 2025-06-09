@@ -27,6 +27,7 @@
 - [Potion](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Potion)
 - [Projectile](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Projectile)
 - [Quest](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Quest)
+- [Scene](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Scene)
 - [Scroll](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Scroll)
 - [Sound](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Sound)
 - [Spell](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Spell)
