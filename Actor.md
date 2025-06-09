@@ -1,4 +1,6 @@
-## Getters
+<details>
+<summary>Getters</summary>
+
 ### GetActiveEffects
 * Gets all magiceffects currently on the actor. Filters out inactive and hideinui spells.
 ```papyrus
@@ -208,8 +210,10 @@ bool Function IsQuadruped(Actor akActor) global native
 ```papyrus	
 bool Function IsSoulTrapped(Actor akActor) global native
 ```
+</details>
+<details>
+<summary>Setters</summary>
 
-## Setters
 ### AddAllEquippedItemsToArray	
 ```papyrus	
 Form[] Function AddAllEquippedItemsToArray(Actor akActor) global native
@@ -440,3 +444,4 @@ Function UnequipAllOfType(Actor akActor, int afArmorType, int[] aiSlotsToSkip) g
 ```papyrus
 Function MixColorWithSkinTone(Actor akActor, ColorForm akColor, bool abManualMode, float afPercentage) global native
 ```
+</details>
