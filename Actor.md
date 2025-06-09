@@ -98,12 +98,6 @@ Potion Function GetEquippedWeaponPoison(Actor akActor, bool abLeftHand) global n
 ```papyrus
 int Function GetEquippedWeaponPoisonCount(Actor akActor, bool abLeftHand) global native	
 ```
-### GetHairColor (DEPRECATED, use GetHairRGB)
-* Gets current hair color on actor. 
-* Fails if hair headpart doesn't exist
-```papyrus
-ColorForm Function GetHairColor(Actor akActor) global native
-```
 ### GetHairRGB
 ```papyrus
 int[] Function GetHairRGB(Actor akActor) global native
@@ -142,10 +136,6 @@ Actor Function GetRider(Actor akActor) global native
 * Gets actual current package on actor, including internal packages used by the game (see [Package](Package))
 ```papyrus
 Package Function GetRunningPackage(Actor akActor) global native
-```
-### GetSkinColor (DEPRECATED, use GetSkinRGB)
-```papyrus
-ColorForm Function GetSkinColor(Actor akActor) global native
 ```
 ### GetSkinRGB
 ```papyrus
@@ -440,10 +430,20 @@ Clothing | 2
 ```papyrus
 Function UnequipAllOfType(Actor akActor, int afArmorType, int[] aiSlotsToSkip) global native
 ```
-## Depreciated
-### MixColorWithSkinTone
+## Deprecated
+### MixColorWithSkinTone (use BlendColorWithSkinTone)
 * Blends existing skin color with specified color. 
 * True - intensity is manually calculated using percentage 0-1.0, False - automatically calculated using skin tone luminance 
 ```papyrus
 Function MixColorWithSkinTone(Actor akActor, ColorForm akColor, bool abManualMode, float afPercentage) global native
+```
+### GetSkinColor (use GetSkinRGB)
+```papyrus
+ColorForm Function GetSkinColor(Actor akActor) global native
+```
+### GetHairColor (use GetHairRGB)
+* Gets current hair color on actor. 
+* Fails if hair headpart doesn't exist
+```papyrus
+ColorForm Function GetHairColor(Actor akActor) global native
 ```
