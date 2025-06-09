@@ -71,6 +71,16 @@ int Function GetGameSettingBool(String asGameSetting) global native
 ```papyrus
 Bool Function GetGodMode() global native
 ```
+### GetLandHeight
+* Gets land height at the specified coordinates.
+```papyrus
+float Function GetLandHeight(float afPosX, float afPosY, float afPosZ) global native
+```
+### GetLandMaterialType
+* Gets land material type at the specified coordinates.
+```papyrus
+string Function GetLandMaterialType(float afPosX, float afPosY, float afPosZ) global native
+```
 ### GetLocalGravity
 * Gets exterior worldspace/interior cell gravity. 
 * Default gravity is [0.0, 0.0, -9.81]
