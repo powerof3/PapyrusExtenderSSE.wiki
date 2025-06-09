@@ -7,7 +7,7 @@ This contains documentation for each function added by Papyrus Extender.
 ### Version Checking
 
 ```papyrus
-;(major,minor,patch / 5,10,0)
+;(major,minor,patch / 6,0,0)
 int[] Function GetPapyrusExtenderVersion() global native
 ```
 
