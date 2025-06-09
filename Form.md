@@ -33,6 +33,11 @@ String Function GetFormEditorID(Form akForm) global native
 ```papyrus
 String Function GetFormModName(Form akForm, bool abLastModified) global native
 ```
+### GetScriptsAttachedToForm
+* Get all non-base scripts attached to this form
+```papyrus
+String[] Function GetScriptsAttachedToForm(Form akForm) global native
+```
 ### IsFormInMod
 * Returns whether the form is part of mod
 ```papyrus
@@ -73,6 +78,18 @@ Function ReplaceKeywordOnForm(Form akForm, Keyword akKeywordAdd, Keyword akKeywo
 * Removes keyword from form.
 ```papyrus
 bool Function RemoveKeywordOnForm(Form akForm, Keyword akKeyword) global native
+```
+### RemoveConditionList
+* Removes conditions on the form that were found in the condition list . This is not serialized.
+* Index is for spell/magic item effects
+```papyrus
+Function RemoveConditionList(Form akForm, int aiIndex, string[] asConditionList) global native
+```
+### SetConditionList
+* Append the condition list to this form. This is not serialized.
+* Index is for spell/magic item effects
+```papyrus
+Function SetConditionList(Form akForm, int aiIndex, string[] asConditionList) global native
 ```
 ### SetRecordFlag
 * Set record flag
