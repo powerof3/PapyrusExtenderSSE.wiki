@@ -18,6 +18,7 @@
 - [Game](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Game)
 - [Hazard](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Hazard)
 - [Idle](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Idle)
+- [Leveled List](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Leveled-List)
 - [Light](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Light)
 - [Location](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Location)
 - [Magic Effect](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Magic-Effect)
