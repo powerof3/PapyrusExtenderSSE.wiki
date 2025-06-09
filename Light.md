@@ -1,8 +1,4 @@
 ## Getters
-### GetLightColor
-```papyrus
-ColorForm Function GetLightColor(Light akLight) global native
-```
 ### GetLightFade	
 * Gets light fade (brightness).
 ```papyrus
@@ -75,4 +71,9 @@ Function SetLightShadowDepthBias(ObjectReference akLightObject, float afDepthBia
 * Does not persist between game sessions.
 ```papyrus
 Function SetLightType(Light akLight, int aiLightType) global native
+```
+## DEPRECATED
+### GetLightColor
+```papyrus
+ColorForm Function GetLightColor(Light akLight) global native
 ```
