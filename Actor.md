@@ -98,11 +98,15 @@ Potion Function GetEquippedWeaponPoison(Actor akActor, bool abLeftHand) global n
 ```papyrus
 int Function GetEquippedWeaponPoisonCount(Actor akActor, bool abLeftHand) global native	
 ```
-### GetHairColor
+### GetHairColor (DEPRECATED, use GetHairRGB)
 * Gets current hair color on actor. 
 * Fails if hair headpart doesn't exist
 ```papyrus
 ColorForm Function GetHairColor(Actor akActor) global native
+```
+### GetHairRGB
+```papyrus
+int[] Function GetHairRGB(Actor akActor) global native
 ```
 ### GetHeadPartTextureSet
 ```papyrus
@@ -139,9 +143,13 @@ Actor Function GetRider(Actor akActor) global native
 ```papyrus
 Package Function GetRunningPackage(Actor akActor) global native
 ```
-### GetSkinColor
+### GetSkinColor (DEPRECATED, use GetSkinRGB)
 ```papyrus
 ColorForm Function GetSkinColor(Actor akActor) global native
+```
+### GetSkinRGB
+```papyrus
+int[] Function GetSkinRGB(Actor akActor) global native
 ```
 ### GetTimeDead	
 * How long the actor has been dead for
