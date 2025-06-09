@@ -11,7 +11,10 @@ ObjectReference Function GetMenuContainer() global native
 Bool Function IsShowingMenus() global native
 ```
 ## Setter
-
+### ShowBookMenu
+```papyrus
+Function ShowBookMenu(Book akBook) global native
+```
 ### ShowMenu
 ```papyrus
 Function ShowMenu(String asMenuName) global native
