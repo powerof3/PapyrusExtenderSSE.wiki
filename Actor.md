@@ -57,6 +57,11 @@ Damage | 2
 ```papyrus
 float Function GetActorValueModifier(Actor akActor, int aiModifier, String asActorValue) global native
 ```
+### GetAllActorPlayableSpells
+* Get all spells (not abilities) on the actor
+```papyrus
+Spell[] Function GetAllActorPlayableSpells(Actor akActor) global native
+```
 ### GetCriticalStage
 * See [SetCriticalStage](https://www.creationkit.com/index.php?title=SetCriticalStage_-_Actor)
 ```papyrus
@@ -84,6 +89,10 @@ Actor Function GetCommandingActor(Actor akActor) global native
 ```papyrus
 Ammo Function GetEquippedAmmo(Actor akActor) global native
 ```
+### GetEquippedEnchantment
+```papyrus
+Enchantment Function GetEquippedAmmoEnchantment(Actor akActor) global native
+```
 ### GetEquippedWeaponIsPoisoned
 * Checks if the equipped weapon is poisoned
 ```papyrus
@@ -97,6 +106,11 @@ Potion Function GetEquippedWeaponPoison(Actor akActor, bool abLeftHand) global n
 * Gets poison dose on equipped weapon
 ```papyrus
 int Function GetEquippedWeaponPoisonCount(Actor akActor, bool abLeftHand) global native	
+```
+### GetEquippedWeight
+* Gets weight of all equipped items.
+```papyrus
+float Function GetEquippedWeight(Actor akActor) global native	
 ```
 ### GetHairRGB
 ```papyrus
@@ -157,6 +171,11 @@ float Function GetTimeOfDeath(Actor akActor) global native
 ```papyrus
 Faction Function GetVendorFaction(Actor akActor) global native
 ```
+### HasActiveMagicEffect
+* HasMagicEffect but checks if the mgef is present on the actor (i.e active and not dispelled)
+```papyrus
+bool Function HasActiveMagicEffect(Actor akActor, MagicEffect akEffect) global native
+```
 ### HasActiveSpell
 * HasSpell but checks if the spell is present on the actor (i.e active and not dispelled)
 ```papyrus
@@ -196,6 +215,11 @@ Head | 1
 ```papyrus
 bool Function IsLimbGone(Actor akActor, int aiLimb) global native
 ```
+### IsPowerAttacking
+* Is actor power attacking?
+```papyrus	
+bool Function IsPowerAttacking(Actor akActor) global native
+```
 ### IsQuadruped
 * Is actor a quadruped?
 ```papyrus	
@@ -210,6 +234,10 @@ bool Function IsSoulTrapped(Actor akActor) global native
 ### AddAllEquippedItemsToArray	
 ```papyrus	
 Form[] Function AddAllEquippedItemsToArray(Actor akActor) global native
+```
+### AddAllEquippedItemsBySlotToArray	
+```papyrus	
+Form[] Function AddAllEquippedItemsBySlotToArray(Actor akActor, int[] aiSlotsf) global native
 ```
 ### AddBasePerk
 * Adds perks to the actorbase, works on leveled actors/unique NPCs. 
@@ -263,6 +291,12 @@ Divide | 20
 ```papyrus
 Function BlendColorWithSkinTone(Actor akActor, ColorForm akColor, int aiBlendMode, bool abAutoLuminance, float afOpacity) global native
 ```
+### DamageActorHealth	
+* Damage actor health, passing an optional actor to blame.
+* Returns if the actor was damaged successfully.
+```papyrus
+Bool Function DamageActorHealth(Actor akActor, float afHealthDamage, Actor akSource) global native
+```
 ### DecapitateActor	
 * Decapitates living and dead actors. Living actors will not die when this is called!
 ```papyrus
@@ -307,6 +341,10 @@ Function LaunchSpell(Actor akActor, Spell akSpell, int aiSource) global native
 * Batch added spell removal, filtered by optional mod name, and keyword array (matching any keyword or all of them)
 ```papyrus
 Function RemoveAddedSpells(Actor akActor, String modName, Keyword[] keywords, bool abMatchAll) global native
+```
+### RemoveArmorOfType
+```papyrus
+Function RemoveArmorOfType(Actor akActor, int aiArmorType, int[] aiSlotsToSkip, bool abEquippedOnly) global native
 ```
 ### RemoveBasePerk
 * Perk effects may not be removed from unique actors, more testing required.
@@ -409,7 +447,6 @@ Function SetSkinAlpha(Actor akActor, float afAlpha) global native
 ```papyrus
 Function SetSkinColor(Actor akActor, ColorForm akColor) global native
 ```
-
 ### SetSoulTrapped
 * Sets the flag used by the game to determine soul trapped NPCs
 ```papyrus
