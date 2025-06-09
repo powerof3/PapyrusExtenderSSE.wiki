@@ -1,4 +1,9 @@
 ## Getters
+### ActorInRangeHasEffect
+* Returns true if an actor within range of the reference has the specified magic effect.
+```papyrus	
+Bool Function ActorInRangeHasEffect(ObjectReference akRef, float afRadius, MagicEffect akEffect, bool abIgnorePlayer) global native
+```
 ### AddAllItemsToArray
 * Adds all inventory items to array, filtering out equipped, favourited and quest items. 
 ```papyrus	
@@ -50,6 +55,11 @@ ObjectReference[] Function GetActivateChildren(ObjectReference akRef) global nat
 * Gets currently playing animation sequence
 ```papyrus
 String Function GetActiveGamebryoAnimation(ObjectReference akRef) global native
+```
+### GetActiveMagicEffects
+* Gets all active effects on the reference matching the magic effect.
+```papyrus
+ActiveMagicEffect[] Function GetActiveMagicEffects(ObjectReference akRef, MagicEffect akMagicEffect) global native
 ```
 ### GetActorCause
 * Gets actor responsible for object.
@@ -197,6 +207,10 @@ String[] Function GetMaterialType(ObjectReference akRef, String asNodeName = "")
 ```papyrus
 int Function GetMotionType(ObjectReference akRef) global native
 ```
+### GetNumActorsInRangeWithEffect
+```papyrus
+int Function GetNumActorsWithEffectInRange(ObjectReference akRef, float afRadius, MagicEffect akEffect, bool abignorePlayer) global native
+```
 ### GetRandomActorFromRef
 * Gets random actor near ref (without returning the reference itself).
 ```papyrus
@@ -254,7 +268,11 @@ bool Function IsQuestItem(ObjectReference akRef) global native
 ```papyrus	
 bool Function IsRefInWater(ObjectReference akRef) global native
 ```
-
+### IsRefNodeInWater
+* Returns whether the object reference's node is in water.
+```papyrus	
+bool Function IsRefNodeInWater(ObjectReference akRef, String asNodeName) global native
+```
 ### IsRefUnderWater
 * Returns whether the object reference (or actor) is under water. Function may be unreliable if object bounds are incorrect
 ```papyrus	
@@ -277,16 +295,30 @@ Function ApplyMaterialShader(ObjectReference akRef, MaterialObject akMatObject, 
 * Wrapper function for [AddKeywordToForm](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Form#addkeywordtoform).
 ```papyrus
 Function AddKeywordToRef(ObjectReference akRef, Keyword akKeyword) global native
+```
+### CastEx
+```papyrus
+Function CastEx(ObjectReference akRef, Form akSpell, ObjectReference akTarget, Actor akBlameActor, int aiSource) global native
 ```	
 ### MoveToNearestNavmeshLocation
 * Snaps the object to the nearest navmesh point closest to its current position in the cell.
 ```papyrus
 Function MoveToNearestNavmeshLocation(ObjectReference akRef) global native
 ```
+### PlayDebugShader
+* Plays debug shader on the reference, with normalised RGBA color (or white if empty)
+```papyrus
+Function PlayDebugShader(ObjectReference akRef, float[] afRGBA) global native
+```
 ### RemoveAllModItems			
 * Remove all mod added items from this reference, optionally only unequipping them
 ```papyrus
 Function RemoveAllModItems(ObjectReference akRef, String asModName, bool abOnlyUnequip = false) global native
+```
+### RemoveListFromContainer
+* Removes all items found in the formlist from the container, transferring them to an optional container
+```papyrus
+Function RemoveListFromContainer(ObjectReference akRef, FormList akList, bool abNoEquipped = false, bool abNoFavorited = false, bool abNoQuestItem = false, ObjectReference akDestination = None)  global native
 ```
 ### RemoveKeywordFromRef			
 * Wrapper function for [RemoveKeywordFromForm](https://github.com/powerof3/PapyrusExtenderSSE/wiki/Form#removekeywordfromform).
@@ -298,11 +330,7 @@ bool Function RemoveKeywordFromRef(ObjectReference akRef, Keyword akKeyword) glo
 ```papyrus
 Function ReplaceKeywordOnRef(ObjectReference akRef, Keyword akKeywordAdd, Keyword akKeywordRemove) global native
 ```
-### PlayDebugShader
-* Plays debug shader on the reference, with normalised RGBA color (or white if empty)
-```papyrus
-Function PlayDebugShader(ObjectReference akRef, float[] afRGBA) global native
-```
+
 ### ScaleObject3D
 * Scales node & collision (bhkBoxShape, bhkSphereShape). 
 * Entire nif will be scaled if string is empty. Collision has to be directly attached to named nodes.
@@ -311,7 +339,7 @@ Function PlayDebugShader(ObjectReference akRef, float[] afRGBA) global native
 Function ScaleObject3D(ObjectReference akRef, String asNodeName, float afScale) global native
 ```
 ### SetBaseObject
-* Sets the base object of this reference and reloads 3D
+* Sets the base object of this reference. Does not reload the object reference.
 ```papyrus
 Function SetBaseObject(ObjectReference akRef, Form akBaseObject) global native
 ```
@@ -383,6 +411,10 @@ bool Function SetDoorDestination(ObjectReference akRef, ObjectReference akDoor) 
 * Sets effectshader duration. Internal duration is set when the effectshader begins and does not change with time.
 ```papyrus
 Function SetEffectShaderDuration(ObjectReference akRef, EffectShader akShader, float afTime, bool abAbsolute) global native
+```
+### SetKey
+```papyrus
+Function SetKey(ObjectReference akRef, Key akKey) global native
 ```
 ### SetLinkedRef	
 * Sets linked ref. Pass None into akTargetRef to unset the linked ref.
