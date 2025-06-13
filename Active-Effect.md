@@ -38,7 +38,7 @@ Event OnActorKilled(Actor akVictim, Actor akKiller)
 EndEvent
 ```
 ### Actor Reanimate
-* `Start` fires when actor is reanimated and `Stop` when reanimate effect is dispelled
+* `Start` fires when actor is reanimated and `Stop` when the reanimate effect is dispelled
 ```papyrus
 Function RegisterForActorReanimateStart(ActiveMagicEffect akActiveEffect) global native	
 Function UnregisterForActorReanimateStart(ActiveMagicEffect akActiveEffect) global native
