@@ -291,6 +291,7 @@ EndEvent
 
 ### Soul Trap
 * Event will fire after OnDying/OnDeath
+* Will not fire if using mods that bypass vanilla soul trap method
 ```papyrus
 Function RegisterForSoulTrapped(Alias akAlias) global native	
 Function UnregisterForSoulTrapped(Alias akAlias) global native
