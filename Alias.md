@@ -191,7 +191,7 @@ EndEvent
 
 ### OnWeaponHit
 
-* Event OnHit except weapons only AND the aggressor recieves this event for each target hit by it
+* Event OnHit except weapons only AND the aggressor receives this event for each target hit by it
 * Use SKSE's `LogicalAnd` to check if hit flag is set
 * Statics have no hit flags (0)
 
