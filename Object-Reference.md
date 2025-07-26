@@ -45,9 +45,14 @@ ObjectReference[] Function FindAllReferencesOfType(ObjectReference akRef, Form a
 ```papyrus	
 Form Function FindFirstItemInList(ObjectReference akRef, FormList akList) global native
 ```
+### GetActiveAssociatedQuests
+* Gets all active quests associated with this reference
+```papyrus
+Quest[] Function GetActiveAssociatedQuests(ObjectReference akRef, Bool abAllowEmptyStages = True) global native
+```
 ### GetActivateChildren
 * Gets activate children
-* See [IsActivateChild](https://www.creationkit.com/index.php?title=IsActivateChild_-_ObjectReference)
+* See [IsActivateChild](https://ck.uesp.net/w/index.php?title=IsActivateChild_-_ObjectReference)
 ```papyrus
 ObjectReference[] Function GetActivateChildren(ObjectReference akRef) global native
 ```
@@ -70,6 +75,11 @@ Actor Function GetActorCause(ObjectReference akRef) global native
 * Get all art objects attached to this object.
 ```papyrus
 Art[] Function GetAllArtObjects(ObjectReference akRef) global native
+```
+### GetAllAssociatedQuests
+* Gets all quests associated with this reference
+```papyrus
+Quest[] Function GetAllAssociatedQuests(ObjectReference akRef, Bool abAllowEmptyStages = True) global native
 ```
 ### GetAllEffectShaders
 * Get all effect shaders attached to this object.
